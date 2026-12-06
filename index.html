@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google SEO uchun asosiy teglar -->
+    <title>Ramazonov Xudoyberdi — Shaxsiy Ta’lim va Bilim Bazasi</title>
+    <meta name="description" content="Ramazonov Xudoyberdi tomonidan yaratilgan interaktiv o‘quv qo‘llanmalar, tibbiyot, IT va loyihalar bo‘yicha tizimli bilim bazasi.">
+    <meta name="keywords" content="Ramazonov Xudoyberdi, tibbiyot qo'llanmalar, anatomiya, IT darslar, bilim bazasi, interaktiv ta'lim">
+    <meta name="author" content="Ramazonov Xudoyberdi">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Telegram/Ijtimoiy tarmoqlar uchun) -->
+    <meta property="og:title" content="Ramazonov Xudoyberdi — Bilim Bazasi">
+    <meta property="og:description" content="Mavzularni noldan boshlab oson va interaktiv o‘zlashtirish portali.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Schema.org Muallif ma'lumoti -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ramazonov Xudoyberdi",
+      "jobTitle": "Talaba, Kontent yaratuvchi va Ta'lim loyihalari muallifi",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Toshkent davlat tibbiyot universiteti"
+      }
+    }
+    </script>
+
+    <!-- Shrift va Umumiy CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- YUQORI NAVIGATSIYA -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-dot"></span>
+                <span>Ramazonov.uz</span>
+            </a>
+            <button id="themeToggle" class="theme-btn">🌙 Tun rejimi</button>
+        </div>
+    </nav>
+
+    <!-- SHAXSIY PROFIL QISMI -->
+    <header>
+        <div class="container">
+            <div class="profile-wrapper">
+                <!-- Rasm qo'shish uchun: assets papkasiga avatar.webp tashlang va pastdagi RX o'rniga <img src="assets/avatar.webp" alt="Ramazonov Xudoyberdi"> yozing -->
+                <div class="avatar">RX</div>
+                
+                <div class="profile-info">
+                    <span class="badge-top">Personal Knowledge Hub</span>
+                    <h1>Ramazonov Xudoyberdi</h1>
+                    <p class="bio">
+                        Murakkab mavzularni noldan boshlab, tizimli va interaktiv tarzda o‘rganish uchun yaratilgan shaxsiy bilim bazasi. Tibbiyot, IT texnologiyalar va amaliy vositalar to‘plami.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn" target="_blank">Telegram kanal</a>
+                        <a href="#" class="social-btn" target="_blank">YouTube</a>
+                        <a href="about.html" class="social-btn">Muallif haqida</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ASOSIY KONTENT -->
+    <main class="container">
+        
+        <!-- Qidiruv va Kategoriya Filtrlari -->
+        <section class="controls-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" class="search-input" placeholder="Mavzu yoki kalit so‘z bo‘yicha qidiring (masalan: Nerv tizimi, HTML)...">
+            </div>
+
+            <div class="filter-tabs" id="filterTabs">
+                <button class="tab-btn active" data-filter="all">Barchasi</button>
+                <button class="tab-btn" data-filter="tibbiyot">🩺 Tibbiyot</button>
+                <button class="tab-btn" data-filter="it">💻 IT va Texnologiya</button>
+                <button class="tab-btn" data-filter="vositalar">🛠️ Amaliy Vositalar</button>
+                <button class="tab-btn" data-filter="loyihalar">🚀 Loyihalar</button>
+            </div>
+        </section>
+
+        <div class="stats-bar" id="statsBar">Yuklanmoqda...</div>
+
+        <!-- Kartochkalar avtomatik shu yerga chiqadi -->
+        <section class="guides-grid" id="guidesGrid"></section>
+
+        <div class="empty-state" id="emptyState">
+            <p><strong>Hech qanday qo‘llanma topilmadi.</strong></p>
+            <p style="font-size: 14px; margin-top: 6px;">Boshqa kalit so‘z kiritib ko‘ring yoki "Barchasi" bo‘limini tanlang.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2026 Ramazonov Xudoyberdi — Shaxsiy Ta’lim va Bilim Bazasi.
+        </div>
+    </footer>
+
+    <!-- Ma'lumotlar bazasi va Asosiy Mantiq -->
+    <script src="guides-data.js"></script>
+    <script>
+        const guidesGrid = document.getElementById('guidesGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterTabs = document.querySelectorAll('.tab-btn');
+        const emptyState = document.getElementById('emptyState');
+        const statsBar = document.getElementById('statsBar');
+        const themeToggle = document.getElementById('themeToggle');
+
+        let currentCategory = 'all';
+
+        // Kartochkalarni ekranga chizish funksiyasi
+        function renderGuides() {
+            const query = searchInput.value.toLowerCase().trim();
+            guidesGrid.innerHTML = '';
+
+            const filtered = GUIDES_DATA.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesQuery = item.title.toLowerCase().includes(query) || 
+                                     item.desc.toLowerCase().includes(query) ||
+                                     item.categoryName.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            filtered.forEach(item => {
+                const card = document.createElement('a');
+                card.href = item.url;
+                card.className = 'guide-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <span class="category-tag tag-${item.category}">${item.categoryName}</span>
+                            <span class="level-tag">${item.level}</span>
+                        </div>
+                        <h2 class="card-title">${item.title}</h2>
+                        <p class="card-desc">${item.desc}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Qo‘llanmani ochish</span>
+                        <span>→</span>
+                    </div>
+                `;
+                guidesGrid.appendChild(card);
+            });
+
+            statsBar.textContent = `Ko‘rsatilmoqda: ${filtered.length} ta qo‘llanma`;
+            emptyState.style.display = filtered.length === 0 ? 'block' : 'none';
+        }
+
+        // Kategoriya filtri
+        filterTabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterTabs.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-filter');
+                renderGuides();
+            });
+        });
+
+        // Jonli qidiruv
+        searchInput.addEventListener('input', renderGuides);
+
+        // Tun / Kun rejimi
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️ Kun rejimi' : '🌙 Tun rejimi';
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            themeToggle.textContent = next === 'dark' ? '☀️ Kun rejimi' : '🌙 Tun rejimi';
+        });
+
+        // Sahifa ochilganda ishga tushirish
+        renderGuides();
+    </script>
+</body>
+</html>

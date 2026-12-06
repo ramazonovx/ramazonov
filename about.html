@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muallif haqida — Ramazonov Xudoyberdi</title>
+    <meta name="description" content="Ramazonov Xudoyberdi — Toshkent davlat tibbiyot universiteti talabasi, ta’limiy qo‘llanmalar va raqamli loyihalar muallifi.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px;
+            margin: 36px 0 60px;
+            box-shadow: var(--shadow);
+        }
+        .about-card h2 { font-size: 1.5rem; margin: 28px 0 12px; }
+        .about-card h2:first-child { margin-top: 0; }
+        .about-card p { color: var(--text-secondary); margin-bottom: 16px; font-size: 1.02rem; }
+        .pillar-list { list-style: none; display: grid; gap: 14px; margin: 20px 0; }
+        .pillar-list li {
+            background: var(--bg-subtle);
+            padding: 16px 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 28px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-dot"></span>
+                <span>Ramazonov.uz</span>
+            </a>
+            <button id="themeToggle" class="theme-btn">🌙 Tun rejimi</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <a href="index.html" class="back-link">← Bosh sahifaga qaytish</a>
+
+        <article class="about-card">
+            <span class="badge-top">Muallif va Loyiha Maqsadi</span>
+            <h1>Ramazonov Xudoyberdi</h1>
+            <p>
+                Assalomu alaykum! Men Toshkent davlat tibbiyot universiteti (TDTU) Davolash fakulteti talabasiman. Ushbu portalni murakkab ilmiy va texnik mavzularni noldan boshlab, tushunarli, vizual va interaktiv shaklda o‘zlashtirish uchun yaratdim.
+            </p>
+
+            <h2>Nima uchun bu bilim bazasi yaratildi?</h2>
+            <p>
+                An’anaviy darsliklar ko‘pincha haddan tashqari murakkab tilda yozilgan bo‘ladi. Mening maqsadim — har bir mavzuni mantiqiy qadamlarga bo‘lish, sxemalar va amaliy misollar orqali o‘quvchi va talabalarga vaqtni tejagan holda chuqur bilim berish.
+            </p>
+
+            <h2>Saytdagi asosiy yo‘nalishlar</h2>
+            <ul class="pillar-list">
+                <li><strong>🩺 Tibbiyot:</strong> Anatomiya, gistologiya, normal fiziologiya va biokimyo fanlari bo‘yicha qadam-baqadam interaktiv qo‘llanmalar.</li>
+                <li><strong>💻 IT va Sun’iy intellekt:</strong> Zamonaviy dasturlash asoslari, veb-texnologiyalar va o‘qishda samaradorlikni oshiruvchi AI vositalari.</li>
+                <li><strong>🚀 Loyihalar va Tajriba:</strong> Media kontent yaratish, raqamli ta’lim resurslari va foydali amaliy shablonlar.</li>
+            </ul>
+
+            <h2>Bog‘lanish va Hamkorlik</h2>
+            <p>
+                Takliflar, savollar yoki qo‘shma ta’limiy loyihalar bo‘yicha ijtimoiy tarmoqlardagi sahifalarim orqali murojaat qilishingiz mumkin.
+            </p>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">© 2026 Ramazonov Xudoyberdi — Shaxsiy Ta’lim va Bilim Bazasi.</div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️ Kun rejimi' : '🌙 Tun rejimi';
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            themeToggle.textContent = next === 'dark' ? '☀️ Kun rejimi' : '🌙 Tun rejimi';
+        });
+    </script>
+</body>
+</html>
