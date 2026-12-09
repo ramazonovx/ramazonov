@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramazonov Xudoyberdi — Tibbiyot, IT va Shaxsiy Bilim Portali</title>
-    <meta name="description" content="Ramazonov Xudoyberdi — Toshkent davlat tibbiyot universiteti (TDTU) talabasi. Tibbiyot, IT, psixologiya va ijtimoiy fanlar bo‘yicha interaktiv bilim bazasi.">
+    <title>Ramazonov Xudoyberdi — Shaxsiy Ta’lim va Bilim Portali</title>
+    <meta name="description" content="Ramazonov Xudoyberdi — Toshkent davlat tibbiyot universiteti (TDTU) talabasi. Asosiy tibbiy fanlar hamda ijtimoiy-gumanitar fanlar bo‘yicha interaktiv bilim bazasi.">
     <link rel="icon" type="image/png" sizes="192x192" href="https://ramazonovx.github.io/ramazonov/avatar.jpg.PNG">
     <link rel="apple-touch-icon" href="https://ramazonovx.github.io/ramazonov/avatar.jpg.PNG">
     <script type="application/ld+json">
@@ -26,31 +26,39 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #f8fafc;
+            --bg-main: #f4f7fb;
             --bg-card: #ffffff;
-            --bg-glass: rgba(255, 255, 255, 0.85);
+            --bg-glass: rgba(255, 255, 255, 0.88);
             --text-primary: #0f172a;
             --text-secondary: #475569;
             --accent: #2563eb;
             --accent-soft: rgba(37, 99, 235, 0.1);
-            --emerald: #10b981;
+            --emerald: #059669;
+            --emerald-bright: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.12);
+            --indigo: #4f46e5;
+            --indigo-soft: rgba(79, 70, 229, 0.12);
             --border: #e2e8f0;
             --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
             --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.08);
         }
 
         [data-theme="dark"] {
-            --bg-main: #070b14;
-            --bg-card: #111827;
-            --bg-glass: rgba(17, 24, 39, 0.85);
+            --bg-main: #060911;
+            --bg-card: #0f1623;
+            --bg-glass: rgba(15, 22, 35, 0.88);
             --text-primary: #f1f5f9;
             --text-secondary: #94a3b8;
             --accent: #3b82f6;
-            --accent-soft: rgba(59, 130, 246, 0.15);
+            --accent-soft: rgba(59, 130, 246, 0.16);
             --emerald: #34d399;
+            --emerald-bright: #10b981;
+            --emerald-soft: rgba(52, 211, 153, 0.14);
+            --indigo: #818cf8;
+            --indigo-soft: rgba(129, 140, 248, 0.15);
             --border: #1e293b;
-            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-            --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,14 +66,14 @@
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-main);
-            background-image: radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 36%),
-                              radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.07), transparent 36%);
+            background-image: radial-gradient(circle at 10% 5%, rgba(16, 185, 129, 0.07), transparent 35%),
+                              radial-gradient(circle at 90% 12%, rgba(79, 70, 229, 0.07), transparent 35%);
             color: var(--text-primary);
             line-height: 1.6;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .container { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
 
         /* Sticky Glass Navbar */
         .navbar {
@@ -97,7 +105,7 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: linear-gradient(135deg, var(--accent), var(--emerald));
+            background: linear-gradient(135deg, var(--emerald-bright), var(--indigo));
             color: #fff;
             display: grid;
             place-items: center;
@@ -126,37 +134,34 @@
         }
         .theme-btn:hover { border-color: var(--accent); }
 
-        /* 10/10 Bento Hero */
-        .bento-hero {
-            display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 16px;
-            margin: 26px 0 24px;
-        }
-        .bento-main {
+        /* Clean Executive Author Hero */
+        .author-hero {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 24px;
-            padding: 28px;
+            padding: 26px 28px;
+            margin: 24px 0 22px;
             box-shadow: var(--shadow-sm);
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
         }
-        .profile-top {
+        .author-left {
             display: flex;
             align-items: center;
             gap: 18px;
-            margin-bottom: 16px;
+            max-width: 620px;
         }
         .avatar-ring {
-            width: 86px;
-            height: 86px;
+            width: 82px;
+            height: 82px;
             flex-shrink: 0;
             border-radius: 50%;
             padding: 3px;
-            background: linear-gradient(135deg, var(--accent), var(--emerald));
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+            background: linear-gradient(135deg, var(--emerald-bright), var(--indigo));
+            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.2);
         }
         .avatar-ring img {
             width: 100%;
@@ -172,9 +177,9 @@
             gap: 6px;
             font-size: 12px;
             font-weight: 700;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 4px 12px;
+            color: var(--emerald);
+            background: var(--emerald-soft);
+            padding: 4px 11px;
             border-radius: 999px;
             margin-bottom: 6px;
         }
@@ -182,191 +187,159 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--emerald);
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+            background: var(--emerald-bright);
         }
-        .bento-main h1 {
-            font-size: 27px;
+        .author-left h1 {
+            font-size: 25px;
             font-weight: 800;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.02em;
             line-height: 1.2;
+            margin-bottom: 6px;
         }
-        .hero-desc {
+        .author-left p {
+            font-size: 14px;
             color: var(--text-secondary);
-            font-size: 14.5px;
-            margin-bottom: 18px;
         }
 
-        /* Primary CTA Row */
-        .cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 18px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #1d4ed8, #2563eb);
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
-        }
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--bg-main);
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-            transition: all 0.2s;
-        }
-        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-        .social-row {
+        /* Compact Brand Social Links */
+        .social-stack {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
         }
         .soc-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 12px;
-            border-radius: 10px;
+            gap: 7px;
+            padding: 9px 14px;
+            border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--bg-main);
-            color: var(--text-secondary);
+            color: var(--text-primary);
             text-decoration: none;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             transition: all 0.2s ease;
         }
-        .soc-btn:hover { border-color: var(--accent); color: var(--accent); }
         .soc-btn svg { width: 15px; height: 15px; fill: currentColor; }
+        .soc-btn.tg:hover { border-color: #0ea5e9; color: #0ea5e9; }
+        .soc-btn.ig:hover { border-color: #e11d48; color: #e11d48; }
+        .soc-btn.yt {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.25);
+            color: #dc2626;
+        }
+        [data-theme="dark"] .soc-btn.yt { color: #f87171; }
+        .soc-btn.yt:hover { background: #dc2626; color: #ffffff; border-color: #dc2626; }
 
-        /* Right Side Stack */
-        .bento-side {
+        /* TWO DISTINCT ACADEMIC PORTAL SECTIONS */
+        .dual-divisions {
             display: grid;
-            grid-template-rows: 1fr 1fr;
-            gap: 16px;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 18px;
+            margin-bottom: 26px;
         }
 
-        /* Academic Card */
-        .academic-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
+        .division-panel {
             border-radius: 24px;
-            padding: 22px;
+            padding: 26px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
             box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .acad-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .acad-tag { font-size: 11.5px; font-weight: 700; color: var(--emerald); background: rgba(16, 185, 129, 0.12); padding: 3px 10px; border-radius: 999px; }
-        .academic-box h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
-        .academic-box p { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
-        .mini-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .mini-chip {
+        .division-panel:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Division 1: Medical-Biological (Emerald Theme) */
+        .div-medical {
+            border-top: 4px solid var(--emerald-bright);
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, var(--bg-card) 45%);
+        }
+        /* Division 2: Social & Humanities (Indigo Theme) */
+        .div-social {
+            border-top: 4px solid var(--indigo);
+            background: linear-gradient(180deg, rgba(79, 70, 229, 0.05) 0%, var(--bg-card) 45%);
+        }
+
+        .div-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .div-badge {
             font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .div-medical .div-badge { background: var(--emerald-soft); color: var(--emerald); }
+        .div-social .div-badge { background: var(--indigo-soft); color: var(--indigo); }
+
+        .div-count {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .division-panel h2 {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+        .division-panel > div > p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .subjects-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+        .subj-chip {
+            font-size: 12.5px;
             font-weight: 600;
-            padding: 4px 9px;
-            border-radius: 8px;
+            padding: 6px 11px;
+            border-radius: 10px;
             background: var(--bg-main);
             border: 1px solid var(--border);
             color: var(--text-primary);
             text-decoration: none;
+            transition: all 0.2s;
         }
-        .mini-chip:hover { border-color: var(--emerald); color: var(--emerald); }
+        .div-medical .subj-chip:hover { border-color: var(--emerald-bright); color: var(--emerald); }
+        .div-social .subj-chip:hover { border-color: var(--indigo); color: var(--indigo); }
 
-        /* Premium YouTube Studio Card */
-        .yt-studio-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 24px;
-            padding: 22px;
-            background: linear-gradient(135deg, #111115 0%, #1f1218 55%, #3b0d18 100%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 14px 32px rgba(220, 38, 38, 0.18);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .yt-studio-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.28);
-        }
-        .yt-studio-card::after {
-            content: "";
-            position: absolute;
-            right: -30px;
-            top: -30px;
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(239, 68, 68, 0.35), transparent 70%);
-            pointer-events: none;
-        }
-        .yt-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .yt-badge {
+        .div-cta {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background: #ff0000;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 8px;
-            letter-spacing: 0.04em;
-        }
-        .yt-subs {
-            font-size: 12px;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 13px;
+            font-size: 14px;
             font-weight: 700;
-            color: #fca5a5;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 3px 10px;
-            border-radius: 999px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: opacity 0.2s, transform 0.2s;
         }
-        .yt-title { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
-        .yt-slogan { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: #f87171; margin-top: 2px; }
-        .yt-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 14px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, 0.85);
-            font-weight: 600;
-        }
+        .div-medical .div-cta { background: linear-gradient(135deg, #059669, #10b981); }
+        .div-social .div-cta { background: linear-gradient(135deg, #4338ca, #6366f1); }
+        .div-cta:hover { opacity: 0.92; transform: translateY(-1px); }
 
         /* Search & Filter Control Bar */
         .control-panel {
@@ -374,7 +347,7 @@
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 14px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             box-shadow: var(--shadow-sm);
         }
         .search-wrap {
@@ -401,7 +374,6 @@
             font-family: inherit;
             font-size: 14.5px;
             outline: none;
-            transition: border-color 0.2s;
         }
         .search-wrap input:focus { border-color: var(--accent); }
 
@@ -409,7 +381,6 @@
             display: flex;
             gap: 8px;
             overflow-x: auto;
-            padding-bottom: 2px;
             scrollbar-width: none;
         }
         .filter-pills::-webkit-scrollbar { display: none; }
@@ -426,11 +397,10 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .pill-btn:hover { border-color: var(--accent); color: var(--text-primary); }
         .pill-btn.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #ffffff;
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            color: var(--bg-card);
         }
 
         /* Guides Grid */
@@ -470,23 +440,14 @@
             padding: 4px 10px;
             border-radius: 8px;
         }
-        .tag-tibbiyot { background: rgba(16, 185, 129, 0.14); color: #059669; }
-        .tag-it { background: rgba(37, 99, 235, 0.14); color: #2563eb; }
-        .tag-psixologiya { background: rgba(139, 92, 246, 0.14); color: #7c3aed; }
+        .tag-tibbiyot { background: var(--emerald-soft); color: var(--emerald); }
+        .tag-it { background: var(--accent-soft); color: var(--accent); }
+        .tag-psixologiya { background: var(--indigo-soft); color: var(--indigo); }
         .tag-loyihalar { background: rgba(245, 158, 11, 0.14); color: #d97706; }
 
         .read-time { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
-        .guide-card h3 {
-            font-size: 17px;
-            font-weight: 700;
-            line-height: 1.35;
-            margin-bottom: 8px;
-        }
-        .guide-card p {
-            font-size: 13.5px;
-            color: var(--text-secondary);
-            margin-bottom: 18px;
-        }
+        .guide-card h3 { font-size: 17px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+        .guide-card p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px; }
         .card-footer {
             display: flex;
             justify-content: space-between;
@@ -501,7 +462,7 @@
 
         .empty-state {
             text-align: center;
-            padding: 48px 20px;
+            padding: 44px 20px;
             background: var(--bg-card);
             border: 1px dashed var(--border);
             border-radius: 18px;
@@ -517,14 +478,13 @@
             color: var(--text-secondary);
         }
 
-        @media (max-width: 820px) {
-            .bento-hero { grid-template-columns: 1fr; }
-            .bento-side { grid-template-rows: auto; grid-template-columns: 1fr 1fr; }
+        @media (max-width: 840px) {
+            .dual-divisions { grid-template-columns: 1fr; }
+            .author-hero { flex-direction: column; align-items: flex-start; }
         }
-        @media (max-width: 560px) {
-            .bento-side { grid-template-columns: 1fr; }
-            .bento-main { padding: 22px; }
-            .bento-main h1 { font-size: 23px; }
+        @media (max-width: 520px) {
+            .author-left { flex-direction: column; align-items: flex-start; }
+            .author-left h1 { font-size: 22px; }
         }
     </style>
 </head>
@@ -537,7 +497,7 @@
                 <span>Ramazonov</span>
             </a>
             <div class="nav-actions">
-                <a href="tibbiyot.html" class="nav-link">Fanlar</a>
+                <a href="tibbiyot.html" class="nav-link">Barcha fanlar</a>
                 <a href="about.html" class="nav-link">Muallif</a>
                 <button id="themeToggle" class="theme-btn">🌙 Tun</button>
             </div>
@@ -545,79 +505,86 @@
     </nav>
 
     <main class="container">
-        <section class="bento-hero">
-            <div class="bento-main">
-                <div>
-                    <div class="profile-top">
-                        <div class="avatar-ring">
-                            <img src="avatar.jpg.PNG" alt="Ramazonov Xudoyberdi" onerror="this.src='https://ui-avatars.com/api/?name=Ramazonov+Xudoyberdi&background=2563eb&color=fff&size=200'">
-                        </div>
-                        <div>
-                            <div class="live-pill"><span class="live-dot"></span> TDTU Talabasi • Shaxsiy Bilim Portali</div>
-                            <h1>Ramazonov Xudoyberdi</h1>
-                        </div>
-                    </div>
-                    <p class="hero-desc">
-                        Fundamental tibbiyot, IT texnologiyalar, psixologiya va ijtimoiy fanlar bo‘yicha mexanizmlarga asoslangan tizimli o‘quv platformasi.
-                    </p>
-                    <div class="cta-row">
-                        <a href="tibbiyot.html" class="btn-primary">🩺 Fanlar Katalogi (12 fan)</a>
-                        <a href="about.html" class="btn-secondary">👤 Muallif haqida</a>
-                    </div>
+        <!-- MUALLIF PROFILI -->
+        <section class="author-hero">
+            <div class="author-left">
+                <div class="avatar-ring">
+                    <img src="avatar.jpg.PNG" alt="Ramazonov Xudoyberdi" onerror="this.src='https://ui-avatars.com/api/?name=Ramazonov+Xudoyberdi&background=059669&color=fff&size=200'">
                 </div>
-
-                <div class="social-row">
-                    <a href="https://t.me/ramazonov6" class="soc-btn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                        @ramazonov6
-                    </a>
-                    <a href="https://instagram.com/ramazonov_1606" class="soc-btn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        @ramazonov_1606
-                    </a>
+                <div>
+                    <div class="live-pill"><span class="live-dot"></span> TDTU Talabasi • Shaxsiy Bilim Bazasi</div>
+                    <h1>Ramazonov Xudoyberdi</h1>
+                    <p>Tibbiyot va ijtimoiy-gumanitar fanlar bo‘yicha mexanizmlarga asoslangan tizimli o‘quv portali.</p>
                 </div>
             </div>
 
-            <div class="bento-side">
-                <div class="academic-box">
-                    <div>
-                        <div class="acad-top">
-                            <span class="acad-tag">1–2-KURS DASTURI</span>
-                            <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">7 Asosiy + 5 Ijtimoiy</span>
-                        </div>
-                        <h2>Akademik Fanlar Bazasi</h2>
-                        <p>Tezkor o‘tish uchun fan bo‘limini tanlang:</p>
-                    </div>
-                    <div class="mini-chips">
-                        <a href="anatomiya.html" class="mini-chip">🦴 Anatomiya</a>
-                        <a href="fiziologiya.html" class="mini-chip">⚡ Fiziologiya</a>
-                        <a href="gistologiya.html" class="mini-chip">🔬 Gistologiya</a>
-                        <a href="biokimyo.html" class="mini-chip">🧬 Biokimyo</a>
-                        <a href="mikrobiologiya.html" class="mini-chip">🦠 Mikrobiologiya</a>
-                    </div>
-                </div>
-
-                <a href="https://youtube.com/@Trenddagilari" class="yt-studio-card" target="_blank" rel="noopener">
-                    <div>
-                        <div class="yt-header">
-                            <span class="yt-badge">▶ YOUTUBE KANAL</span>
-                            <span class="yt-subs">90,200+ obunachi</span>
-                        </div>
-                        <div class="yt-title">TRENDDAGILARI</div>
-                        <div class="yt-slogan">BILIM • QIZIQISH • KASHFIYOT</div>
-                    </div>
-                    <div class="yt-footer">
-                        <span>62M+ ko‘rishlar • Rasmiy media kanal</span>
-                        <span>O‘tish ↗</span>
-                    </div>
+            <div class="social-stack">
+                <a href="https://t.me/ramazonov6" class="soc-btn tg" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    Telegram
                 </a>
+                <a href="https://instagram.com/ramazonov_1606" class="soc-btn ig" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram
+                </a>
+                <a href="https://youtube.com/@Trenddagilari" class="soc-btn yt" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    YouTube
+                </a>
+                <a href="about.html" class="soc-btn">👤 Muallif</a>
             </div>
         </section>
 
+        <!-- IKKITA ALOHIDA MUSTAQIL BO'LIM -->
+        <section class="dual-divisions">
+            <!-- 1-BO'LIM: ASOSIY TIBBIY-BIOLOGIK FANLAR -->
+            <div class="division-panel div-medical">
+                <div>
+                    <div class="div-header">
+                        <span class="div-badge">I Bo‘lim • Fundamental Tibbiyot</span>
+                        <span class="div-count">7 ta asosiy fan</span>
+                    </div>
+                    <h2>Asosiy Tibbiy-Biologik Fanlar</h2>
+                    <p>TDTU 1–2-kurs dasturidagi barcha fundamental tibbiy fanlar va klinik mexanizmlar:</p>
+                    <div class="subjects-chips">
+                        <a href="anatomiya.html" class="subj-chip">🦴 Anatomiya</a>
+                        <a href="fiziologiya.html" class="subj-chip">⚡ Fiziologiya</a>
+                        <a href="gistologiya.html" class="subj-chip">🔬 Gistologiya</a>
+                        <a href="biokimyo.html" class="subj-chip">🧬 Biokimyo</a>
+                        <a href="mikrobiologiya.html" class="subj-chip">🦠 Mikrobiologiya</a>
+                        <a href="tibbiyot.html" class="subj-chip">⚛️ Biofizika</a>
+                        <a href="tibbiyot.html" class="subj-chip">🌿 Tibbiy biologiya</a>
+                    </div>
+                </div>
+                <a href="tibbiyot.html" class="div-cta">🩺 I Bo‘limga kirish (7 ta fan) →</a>
+            </div>
+
+            <!-- 2-BO'LIM: IJTIMOIY-GUMANITAR VA YORDAMCHI FANLAR -->
+            <div class="division-panel div-social">
+                <div>
+                    <div class="div-header">
+                        <span class="div-badge">II Bo‘lim • Akademik Yordamchi</span>
+                        <span class="div-count">5 ta fan</span>
+                    </div>
+                    <h2>Ijtimoiy-Gumanitar va Yordamchi Fanlar</h2>
+                    <p>Tibbiy terminologiya, psixologiya, axborot texnologiyalari, falsafa va xorijiy til modullari:</p>
+                    <div class="subjects-chips">
+                        <a href="tibbiyot.html#ijtimoiy" class="subj-chip">📜 Lotin tili</a>
+                        <a href="psixologiya.html" class="subj-chip">🧠 Psixologiya</a>
+                        <a href="it.html" class="subj-chip">💻 Tibbiy IT</a>
+                        <a href="tibbiyot.html#ijtimoiy" class="subj-chip">🏛️ Falsafa va Bioetika</a>
+                        <a href="tibbiyot.html#ijtimoiy" class="subj-chip">🗣️ Medical English</a>
+                    </div>
+                </div>
+                <a href="tibbiyot.html#ijtimoiy" class="div-cta">📚 II Bo‘limga kirish (5 ta fan) →</a>
+            </div>
+        </section>
+
+        <!-- QIDIRUV VA FILTR -->
         <section class="control-panel">
             <div class="search-wrap">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="text" id="searchInput" placeholder="Fan, mavzu yoki kalit so‘z bo‘yicha qidirish...">
+                <input type="text" id="searchInput" placeholder="Fan, mavzu yoki kalit so‘z bo‘yicha tezkor qidiruv...">
             </div>
             <div class="filter-pills" id="categoryButtons">
                 <button class="pill-btn active" data-category="all">📚 Barchasi</button>
