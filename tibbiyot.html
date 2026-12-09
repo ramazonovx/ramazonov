@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tibbiyot Fanlari — Ramazonov Xudoyberdi</title>
-    <meta name="description" content="Toshkent davlat tibbiyot universiteti (TDTU) talabasi Ramazonov Xudoyberdi tomonidan tuzilgan Anatomiya, Normal fiziologiya, Gistologiya va Biokimyo bo‘limlari.">
+    <title>Akademik Fanlar Portali — Ramazonov Xudoyberdi</title>
+    <meta name="description" content="TDTU 1- va 2-kurs dasturidagi 7 ta asosiy tibbiy-biologik fan hamda 5 ta ijtimoiy-gumanitar va yordamchi fanlar portali.">
     <link rel="icon" type="image/png" sizes="192x192" href="https://ramazonovx.github.io/ramazonov/avatar.jpg.PNG">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,7 @@
             --text-primary: #0f172a;
             --text-secondary: #475569;
             --accent: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.12);
             --emerald: #10b981;
             --emerald-soft: rgba(16, 185, 129, 0.12);
             --border: #e2e8f0;
@@ -25,12 +26,13 @@
         }
 
         [data-theme="dark"] {
-            --bg-main: #090d16;
+            --bg-main: #070b14;
             --bg-card: #111827;
             --bg-glass: rgba(17, 24, 39, 0.85);
             --text-primary: #f1f5f9;
             --text-secondary: #94a3b8;
             --accent: #3b82f6;
+            --accent-soft: rgba(59, 130, 246, 0.15);
             --emerald: #34d399;
             --emerald-soft: rgba(52, 211, 153, 0.15);
             --border: #1e293b;
@@ -56,7 +58,7 @@
             border-bottom: 1px solid var(--border);
         }
         .nav-content {
-            max-width: 980px;
+            max-width: 1020px;
             margin: 0 auto;
             padding: 0 18px;
             height: 62px;
@@ -97,14 +99,14 @@
         }
         .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-        .container { max-width: 980px; margin: 0 auto; padding: 26px 18px 48px; }
+        .container { max-width: 1020px; margin: 0 auto; padding: 26px 18px 54px; }
 
         .hub-hero {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 22px;
             padding: 28px;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
             box-shadow: var(--shadow-sm);
         }
         .badge-med {
@@ -118,18 +120,37 @@
             margin-bottom: 10px;
         }
         .hub-hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-        .hub-hero p { color: var(--text-secondary); font-size: 15px; max-width: 720px; }
+        .hub-hero p { color: var(--text-secondary); font-size: 15px; max-width: 760px; }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 32px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-divider h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+        .count-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
 
         .subjects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
             gap: 16px;
         }
         .subject-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 24px;
+            padding: 22px;
             text-decoration: none;
             color: inherit;
             display: flex;
@@ -143,6 +164,8 @@
             box-shadow: var(--shadow-lg);
             border-color: var(--emerald);
         }
+        .subject-card.social-card:hover { border-color: var(--accent); }
+
         .subj-icon {
             width: 44px;
             height: 44px;
@@ -154,18 +177,23 @@
             font-size: 22px;
             margin-bottom: 14px;
         }
-        .subject-card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-        .subject-card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; }
+        .social-card .subj-icon {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .subject-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .subject-card p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 16px; }
         .card-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding-top: 12px;
             border-top: 1px solid var(--border);
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--emerald);
         }
+        .social-card .card-bottom { color: var(--accent); }
         .status-tag {
             font-size: 11.5px;
             padding: 3px 9px;
@@ -201,64 +229,174 @@
 
     <main class="container">
         <header class="hub-hero">
-            <span class="badge-med">🩺 Tibbiyot Yo‘nalishi • TDTU</span>
-            <h1>Tibbiyot Fanlari Portali</h1>
-            <p>Fundamental va klinik tibbiyot fanlari bo‘yicha tizimli o‘quv modullari. Kerakli fanni tanlang va ichidagi mavzularni o‘rganing.</p>
+            <span class="badge-med">🩺 TDTU 1–2-Kurs O‘quv Dasturi</span>
+            <h1>Akademik Fanlar Portali</h1>
+            <p>Barcha fanlar ikki asosiy qatlamga ajratilgan: birinchi bo‘limda fundamental tibbiy-biologik fanlar, ikkinchi bo‘limda esa ijtimoiy-gumanitar va yordamchi fanlar jamlangan.</p>
         </header>
+
+        <!-- I BO'LIM: ASOSIY TIBBIY-BIOLOGIK FANLAR -->
+        <div class="section-divider">
+            <h2>I. Asosiy Tibbiy-Biologik Fanlar</h2>
+            <span class="count-pill">7 ta asosiy fan</span>
+        </div>
 
         <section class="subjects-grid">
             <a href="anatomiya.html" class="subject-card">
                 <div>
                     <div class="subj-icon">🦴</div>
-                    <h2>Odam Anatomiyasi</h2>
-                    <p>Osteologiya, artrologiya, miologiya, ichki a’zolar (splanxnologiya), yurak-qon tomir va markaziy/periferik nerv tizimi.</p>
+                    <h3>1. Odam Anatomiyasi</h3>
+                    <p>Osteologiya, artrologiya, miologiya, ichki a’zolar (splanxnologiya), yurak-qon tomir va nerv tizimi.</p>
                 </div>
                 <div class="card-bottom">
                     <span>Bo‘limga kirish →</span>
-                    <span class="status-tag">Asosiy fan</span>
+                    <span class="status-tag">1-fan</span>
                 </div>
             </a>
 
             <a href="fiziologiya.html" class="subject-card">
                 <div>
                     <div class="subj-icon">⚡</div>
-                    <h2>Normal Fiziologiya</h2>
-                    <p>Qo‘zg‘aluvchan to‘qimalar, vegetativ nerv tizimi, endokrin bezlar, qon aylanishi, nafas olish va termoregulyatsiya mexanizmlari.</p>
+                    <h3>2. Normal Fiziologiya</h3>
+                    <p>Qo‘zg‘aluvchan to‘qimalar, vegetativ nerv tizimi, endokrin bezlar, termoregulyatsiya va visseral tizimlar.</p>
                 </div>
                 <div class="card-bottom">
                     <span>Bo‘limga kirish →</span>
-                    <span class="status-tag">Mexanizmlar</span>
+                    <span class="status-tag">2-fan</span>
                 </div>
             </a>
 
             <a href="gistologiya.html" class="subject-card">
                 <div>
                     <div class="subj-icon">🔬</div>
-                    <h2>Gistologiya va Sitologiya</h2>
-                    <p>Hujayra tuzilishi, epiteliy, biriktiruvchi, muskul va nerv to‘qimalari hamda a’zolarning mikroskopik tuzilishi.</p>
+                    <h3>3. Gistologiya va Sitologiya</h3>
+                    <p>Hujayra tuzilishi, 4 asosiy to‘qima turi va ichki a’zolarning mikroskopik tuzilishi.</p>
                 </div>
                 <div class="card-bottom">
                     <span>Bo‘limga kirish →</span>
-                    <span class="status-tag">Mikroskopiya</span>
+                    <span class="status-tag">3-fan</span>
                 </div>
             </a>
 
             <a href="biokimyo.html" class="subject-card">
                 <div>
                     <div class="subj-icon">🧬</div>
-                    <h2>Tibbiy Biokimyo</h2>
-                    <p>Oqsillar, fermentlar, uglevod va lipidlar almashinuvi, gormonlar biokimyosi va molekulyar jarayonlar.</p>
+                    <h3>4. Tibbiy Biokimyo</h3>
+                    <p>Oqsillar, fermentlar, bioenergetika, uglevod, lipid va azot almashinuvi mexanizmlari.</p>
                 </div>
                 <div class="card-bottom">
                     <span>Bo‘limga kirish →</span>
-                    <span class="status-tag">Metabolizm</span>
+                    <span class="status-tag">4-fan</span>
                 </div>
             </a>
+
+            <a href="mikrobiologiya.html" class="subject-card">
+                <div>
+                    <div class="subj-icon">🦠</div>
+                    <h3>5. Mikrobiologiya va Immunologiya</h3>
+                    <p>Bakteriologiya, virusologiya, tug‘ma va orttirilgan immunitet mexanizmlari hamda diagnostika.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Bo‘limga kirish →</span>
+                    <span class="status-tag">5-fan</span>
+                </div>
+            </a>
+
+            <div class="subject-card">
+                <div>
+                    <div class="subj-icon">⚛️</div>
+                    <h3>6. Tibbiy Fizika va Biofizika</h3>
+                    <p>Membrana potensiali biofizikasi, gemodinamika va nafas olish fizikasi, tibbiy optika va lazerlar.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Tayyorlanmoqda</span>
+                    <span class="status-tag">6-fan</span>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div>
+                    <div class="subj-icon">🌿</div>
+                    <h3>7. Tibbiy Biologiya va Genetika</h3>
+                    <p>Irsiyat qonunlari, xromosoma kasalliklari, molekulyar genetika va tibbiy parazitologiya.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Tayyorlanmoqda</span>
+                    <span class="status-tag">7-fan</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- II BO'LIM: IJTIMOIY-GUMANITAR VA YORDAMCHI FANLAR -->
+        <div class="section-divider">
+            <h2>II. Ijtimoiy-Gumanitar va Yordamchi Fanlar</h2>
+            <span class="count-pill">5 ta fan</span>
+        </div>
+
+        <section class="subjects-grid">
+            <div class="subject-card social-card">
+                <div>
+                    <div class="subj-icon">📜</div>
+                    <h3>1. Lotin tili va Tibbiy terminologiya</h3>
+                    <p>Anatomik, klinik va farmatsevtik terminologiya, so‘z yasalishi hamda retseptura qoidalari.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Tayyorlanmoqda</span>
+                    <span class="status-tag">Ijtimoiy-yordamchi</span>
+                </div>
+            </div>
+
+            <a href="psixologiya.html" class="subject-card social-card">
+                <div>
+                    <div class="subj-icon">🧠</div>
+                    <h3>2. Psixologiya va Pedagogika</h3>
+                    <p>Diqqat, xotira, kognitiv jarayonlar, nomofobiya tadqiqoti va tibbiy muloqot psixologiyasi.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Bo‘limga kirish →</span>
+                    <span class="status-tag">Ijtimoiy fan</span>
+                </div>
+            </a>
+
+            <a href="it.html" class="subject-card social-card">
+                <div>
+                    <div class="subj-icon">💻</div>
+                    <h3>3. Tibbiy Axborot Texnologiyalari</h3>
+                    <p>Raqamli tibbiyot, veb-dasturlash, GitHub xosting, SEO va sun’iy intellekt vositalari.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Bo‘limga kirish →</span>
+                    <span class="status-tag">IT modul</span>
+                </div>
+            </a>
+
+            <div class="subject-card social-card">
+                <div>
+                    <div class="subj-icon">🏛️</div>
+                    <h3>4. Falsafa va Bioetika</h3>
+                    <p>Falsafa asoslari, O‘zbekistonning eng yangi tarixi, tibbiy deontologiya va bioetika tamoyillari.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Tayyorlanmoqda</span>
+                    <span class="status-tag">Ijtimoiy fan</span>
+                </div>
+            </div>
+
+            <div class="subject-card social-card">
+                <div>
+                    <div class="subj-icon">🗣️</div>
+                    <h3>5. Xorijiy Til (Medical English)</h3>
+                    <p>Tibbiy ingliz tili leksikasi, klinik holatlar tahlili va xalqaro ilmiy maqolalarni o‘qish.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Tayyorlanmoqda</span>
+                    <span class="status-tag">Til moduli</span>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer>
-        <div>© 2026 Ramazonov Xudoyberdi — Tibbiyot Fanlari Bazasi.</div>
+        <div>© 2026 Ramazonov Xudoyberdi — Akademik Fanlar va Bilim Portali.</div>
     </footer>
 
     <script>
