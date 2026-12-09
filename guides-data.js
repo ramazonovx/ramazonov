@@ -32,3 +32,25 @@ const GUIDES_DATA = [
         url: "guides/loyihalar/konspekt-tizimi.html"
     }
 ];
+const guidesData = [
+    {
+        id: "vegetativ-nerv-tizimi",
+        title: "Vegetativ (avtonom) nerv tizimi: Simpatik va Parasimpatik bo‘limlar",
+        category: "tibbiyot",
+        categoryLabel: "Tibbiyot",
+        description: "Markaziy yadrolar joylashuvi, neyromediatorlar (atsetilxolin, noradrenalin), ichki organlarga ta’sir jadvali va tezkor test.",
+        date: "2026-12-09",
+        readTime: "5 daqiqa",
+        url: "vegetativ-nerv-tizimi.html"
+    },
+    {
+        id: "about-author",
+        title: "Muallif haqida: Ramazonov Xudoyberdi va ta’limiy loyihalar",
+        category: "loyihalar",
+        categoryLabel: "Loyihalar",
+        description: "Toshkent davlat tibbiyot universiteti (TDTU) talabasining murakkab fanlarni vizual va tizimli o‘rganish platformasi.",
+        date: "2026-12-09",
+        readTime: "3 daqiqa",
+        url: "about.html"
+    }
+];
