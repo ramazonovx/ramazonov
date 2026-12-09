@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gistologiya va Sitologiya — Ramazonov Xudoyberdi</title>
+    <meta name="description" content="Gistologiya, sitologiya va embriologiya bo‘limlari: hujayra tuzilishi, 4 asosiy to‘qima turi va xususiy gistologiya.">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://ramazonovx.github.io/ramazonov/avatar.jpg.PNG">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --emerald: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.12);
+            --border: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.07);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --bg-glass: rgba(17, 24, 39, 0.85);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.15);
+            --border: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-content {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 18px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 17px;
+        }
+        .brand-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--emerald));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+        .nav-actions { display: flex; gap: 10px; align-items: center; }
+        .btn-outline {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+
+        .container { max-width: 980px; margin: 0 auto; padding: 26px 18px 48px; }
+
+        .hub-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .badge-hist {
+            display: inline-block;
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .hub-hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .hub-hero p { color: var(--text-secondary); font-size: 15px; max-width: 740px; }
+
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .hist-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .hist-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--emerald);
+        }
+        .latin-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--emerald);
+            margin-bottom: 6px;
+            display: block;
+        }
+        .hist-card h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .hist-card p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 16px; }
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--emerald);
+        }
+        .module-num {
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 22px 0;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-badge">R</span>
+                <span>Ramazonov</span>
+            </a>
+            <div class="nav-actions">
+                <a href="tibbiyot.html" class="btn-outline">← Tibbiyot fanlari</a>
+                <button id="themeToggle" class="btn-outline">🌙 Tun</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hub-hero">
+            <span class="badge-hist">🔬 Tibbiyot • Histologia et Cytologia</span>
+            <h1>Gistologiya va Sitologiya Bo‘limlari</h1>
+            <p>Hujayra biologiyasi, embriologiya asoslari, to‘rtta asosiy to‘qima turi hamda ichki a’zolarning mikroskopik tuzilishi.</p>
+        </header>
+
+        <section class="sections-grid">
+            <div class="hist-card">
+                <div>
+                    <span class="latin-tag">CYTOLOGIA</span>
+                    <h2>1. Sitologiya asoslari</h2>
+                    <p>Plazmolemma tuzilishi, umumiy va xususiy organellalar (mitoxondriya, ribosoma, Endoplazmatik to‘r, Golji apparati) hamda yadro.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Hujayra darajasi</span>
+                    <span class="module-num">1-bo‘lim</span>
+                </div>
+            </div>
+
+            <div class="hist-card">
+                <div>
+                    <span class="latin-tag">TEXTUS EPITHELIALIS</span>
+                    <h2>2. Epiteliy to‘qimasi va Bezlar</h2>
+                    <p>Qoplovchi (bir qavatli va ko‘p qavatli) hamda bezli epiteliy tasnifi, sekretsiya turlari (merokrin, apokrin, golokrin).</p>
+                </div>
+                <div class="card-bottom">
+                    <span>To‘qimalar</span>
+                    <span class="module-num">2-bo‘lim</span>
+                </div>
+            </div>
+
+            <div class="hist-card">
+                <div>
+                    <span class="latin-tag">TEXTUS CONNECTIVUS</span>
+                    <h2>3. Qon va Biriktiruvchi to‘qimalar</h2>
+                    <p>Qon shaklli elementlari, gemopoez, tolali biriktiruvchi to‘qimalar, tog‘ay (gialin, elastik, tolali) va suyak to‘qimasi.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Ichki muhit</span>
+                    <span class="module-num">3-bo‘lim</span>
+                </div>
+            </div>
+
+            <div class="hist-card">
+                <div>
+                    <span class="latin-tag">TEXTUS MUSCULARIS ET NERVOSUS</span>
+                    <h2>4. Muskul va Nerv to‘qimalari</h2>
+                    <p>Ko‘ndalang-targ‘il (skelet va yurak) hamda silliq muskul to‘qimalari; neyronlar, sinapslar va neyrogliya hujayralari.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Qo‘zg‘aluvchan to‘qima</span>
+                    <span class="module-num">4-bo‘lim</span>
+                </div>
+            </div>
+
+            <div class="hist-card">
+                <div>
+                    <span class="latin-tag">HISTOLOGIA SPECIALIS</span>
+                    <h2>5. Xususiy gistologiya</h2>
+                    <p>Yurak-qon tomir, immun, endokrin, hazm, nafas olish va ajratish tizimlari a’zolarining mikroskopik tuzilishi.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>A’zolar mikroskopiyasi</span>
+                    <span class="module-num">5-bo‘lim</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>© 2026 Ramazonov Xudoyberdi — Gistologiya va Sitologiya Bazasi.</div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️ Kun' : '🌙 Tun';
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            themeToggle.textContent = next === 'dark' ? '☀️ Kun' : '🌙 Tun';
+        });
+    </script>
+</body>
+</html>
