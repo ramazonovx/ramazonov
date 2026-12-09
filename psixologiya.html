@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psixologiya — Ramazonov Xudoyberdi</title>
+    <meta name="description" content="Kognitiv psixologiya, diqqat, xotira mexanizmlari, nomofobiya va samarali o‘rganish psixologiyasi bo‘yicha qo‘llanmalar.">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://ramazonovx.github.io/ramazonov/avatar.jpg.PNG">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --purple: #7c3aed;
+            --purple-soft: rgba(139, 92, 246, 0.12);
+            --emerald: #10b981;
+            --border: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.07);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --bg-glass: rgba(17, 24, 39, 0.85);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --purple: #a78bfa;
+            --purple-soft: rgba(167, 139, 250, 0.15);
+            --emerald: #34d399;
+            --border: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-content {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 18px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 17px;
+        }
+        .brand-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--emerald));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+        .nav-actions { display: flex; gap: 10px; align-items: center; }
+        .btn-outline {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--purple); color: var(--purple); }
+
+        .container { max-width: 980px; margin: 0 auto; padding: 26px 18px 48px; }
+
+        .hub-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .badge-psy {
+            display: inline-block;
+            background: var(--purple-soft);
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .hub-hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .hub-hero p { color: var(--text-secondary); font-size: 15px; max-width: 720px; }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .module-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--purple);
+        }
+        .mod-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--purple-soft);
+            color: var(--purple);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+        .module-card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+        .module-card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; }
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--purple);
+        }
+        .status-tag {
+            font-size: 11.5px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 22px 0;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-badge">R</span>
+                <span>Ramazonov</span>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn-outline">← Bosh sahifa</a>
+                <button id="themeToggle" class="btn-outline">🌙 Tun</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hub-hero">
+            <span class="badge-psy">🧠 Psixologiya va Kognitiv Fanlar</span>
+            <h1>Psixologiya Bilim Bazasi</h1>
+            <p>Diqqat, xotira, tafakkur jarayonlari, raqamli gigiyena (nomofobiya) hamda tibbiy va akademik samaradorlik psixologiyasi.</p>
+        </header>
+
+        <section class="modules-grid">
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon">📱</div>
+                    <h2>Nomofobiya: Diqqat va Xotira</h2>
+                    <p>Smartfon qaramligining ishchi xotira, diqqatni jamlash va akademik o‘zlashtirishga ta’sir mexanizmlari.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Ilmiy tadqiqot</span>
+                    <span class="status-tag">1-modul</span>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon">🧩</div>
+                    <h2>Xotira va Mnemonika Usullari</h2>
+                    <p>Qisqa va uzoq muddatli xotira neyrofiziologiyasi, intervalli takrorlash (Spaced Repetition) va faol eslash.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Kognitiv psixologiya</span>
+                    <span class="status-tag">2-modul</span>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon">🩺</div>
+                    <h2>Tibbiy Psixologiya va Muloqot</h2>
+                    <p>Shifokor va bemor o‘rtasidagi empatiya, stressga chidamlilik va klinik muhitda psixologik yondashuv.</p>
+                </div>
+                <div class="card-bottom">
+                    <span>Klinik psixologiya</span>
+                    <span class="status-tag">3-modul</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>© 2026 Ramazonov Xudoyberdi — Psixologiya va Kognitiv Bilimlar Bazasi.</div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️ Kun' : '🌙 Tun';
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            themeToggle.textContent = next === 'dark' ? '☀️ Kun' : '🌙 Tun';
+        });
+    </script>
+</body>
+</html>
