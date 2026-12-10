@@ -296,3 +296,1752 @@
     </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13-MASHG‘ULOT | NERV TIZIMI I — Interaktiv Gistologiya Platformasi</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fa;
+      --text: #102038;
+      --text-muted: #4b5e7a;
+      --border: #d5e0ef;
+      --navy: #0f294a;
+      --blue: #1d5bbf;
+      --blue-soft: #e6effc;
+      --green: #137a55;
+      --green-soft: #e4f6ef;
+      --purple: #6336b8;
+      --purple-soft: #f0eafe;
+      --orange: #c95812;
+      --orange-soft: #fff0e6;
+      --red: #c42b3b;
+      --red-soft: #fdebed;
+      --shadow: 0 6px 22px rgba(15, 41, 74, 0.08);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1320;
+      --surface: #121e31;
+      --surface-alt: #182740;
+      --text: #e8effa;
+      --text-muted: #9eb1cc;
+      --border: #263957;
+      --navy: #173a69;
+      --blue: #4e8ef7;
+      --blue-soft: #172b4d;
+      --green: #2cc48b;
+      --green-soft: #13362a;
+      --purple: #9d75f0;
+      --purple-soft: #261b42;
+      --orange: #f28540;
+      --orange-soft: #3b2213;
+      --red: #f25f6e;
+      --red-soft: #3d181e;
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* TOP STICKY HEADER */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .brand-badge {
+      background: #2563eb;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 400px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-box input::placeholder { color: rgba(255,255,255,0.7); }
+    .search-results {
+      position: absolute;
+      top: 42px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      max-height: 340px;
+      overflow-y: auto;
+      display: none;
+      z-index: 1200;
+    }
+    .search-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .search-item:hover { background: var(--surface-alt); }
+    .search-item strong { color: var(--blue); display: block; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-bar-mini {
+      width: 64px;
+      height: 7px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      transition: width 0.3s ease;
+    }
+    .btn-top {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-top:hover { background: rgba(255,255,255,0.24); }
+
+    /* SUBNAV */
+    .subnav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .subnav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .nav-chip {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+    .nav-chip:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0f294a 0%, #1b4b8c 55%, #3a2b7c 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; margin-bottom: 8px; }
+    .hero-sub { font-size: 1rem; opacity: 0.92; margin-bottom: 16px; }
+    .learning-chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: rgba(0,0,0,0.22);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .learning-chain span.arrow { opacity: 0.65; }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .roadmap-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 14px;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .roadmap-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.2); }
+    .roadmap-card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .roadmap-card p { font-size: 0.82rem; opacity: 0.86; }
+
+    /* SECTION CARDS */
+    .module-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--blue);
+    }
+    .module-section.theme-blue { border-top-color: var(--blue); }
+    .module-section.theme-green { border-top-color: var(--green); }
+    .module-section.theme-purple { border-top-color: var(--purple); }
+    .module-section.theme-orange { border-top-color: var(--orange); }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title-wrap h2 {
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .source-ref {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .btn-orange { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    /* ORAL ANSWER DRAWER */
+    .oral-box {
+      display: none;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+    }
+    .oral-box.active { display: block; }
+    .oral-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* LOGIC PIPELINE */
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .pipe-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .pipe-step.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* GRIDS & CARDS */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .info-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .info-card h4 { font-size: 1rem; margin-bottom: 8px; color: var(--blue); }
+    .theme-green .info-card h4 { color: var(--green); }
+    .theme-purple .info-card h4 { color: var(--purple); }
+    .theme-orange .info-card h4 { color: var(--orange); }
+
+    .extra-note {
+      background: var(--purple-soft);
+      border: 1px dashed var(--purple);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    /* INTERACTIVE TABS / EXPLORER */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .theme-green .tab-btn.active { background: var(--green); border-color: var(--green); }
+    .theme-purple .tab-btn.active { background: var(--purple); border-color: var(--purple); }
+    .theme-orange .tab-btn.active { background: var(--orange); border-color: var(--orange); }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .tab-panel.active { display: block; }
+
+    /* WHY BUTTONS */
+    .why-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .why-answer {
+      width: 100%;
+      display: none;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .why-answer.open { display: block; }
+
+    /* SVG DIAGRAM BOX */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: var(--surface-alt); }
+
+    /* MEMORY BANNER */
+    .memory-banner {
+      background: linear-gradient(90deg, var(--green-soft), var(--blue-soft));
+      border: 2px solid var(--green);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-weight: 700;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    /* QUIZ & INTERACTIVE EXERCISES */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 7px 0;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .quiz-option:hover { border-color: var(--blue); }
+    .quiz-option.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
+    .quiz-option.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    /* FLASHCARDS */
+    .flashcard {
+      background: var(--surface-alt);
+      border: 2px solid var(--purple);
+      border-radius: 16px;
+      padding: 28px 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .flashcard:hover { transform: translateY(-2px); }
+
+    /* ACCORDION */
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .acc-head {
+      padding: 12px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .acc-body {
+      display: none;
+      padding: 12px 15px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .acc-body.open { display: block; }
+
+    /* MINDMAP */
+    pre.mindmap {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    ul.clean-list { padding-left: 20px; margin: 6px 0; }
+    ul.clean-list li { margin-bottom: 5px; }
+
+    @media print {
+      .topbar, .subnav, .action-btns, .btn, #quiz-sec, #flash-sec { display: none !important; }
+      .oral-box, .tab-panel, .acc-body, .why-answer { display: block !important; }
+      body { background: #fff; color: #000; }
+      .module-section { break-inside: avoid; box-shadow: none; border: 1px solid #999; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">GISTOLOGIYA • 13-MASHG‘ULOT</span>
+        <span>NERV TIZIMI I</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="globalSearch" placeholder="Qidirish: Purkinye, Betz, Dogel, MIF, gangliy..." oninput="handleSearch(this.value)" />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <div class="controls">
+        <div class="progress-pill">
+          <span>O‘zlashtirish: <strong id="progText">0%</strong></span>
+          <div class="progress-bar-mini"><div class="progress-bar-fill" id="progBar"></div></div>
+        </div>
+        <button class="btn-top" onclick="toggleTheme()">🌓 Mavzu</button>
+        <button class="btn-top" onclick="window.print()">🖨️ Print Study Sheet</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TEKSHIRISH SAVOLLARI NAVIGATSIYASI -->
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <a class="nav-chip" href="#sec-1">1. Bosh miya o‘zagi</a>
+      <a class="nav-chip" href="#sec-2">2. Miyacha (3 qavat + Purkinye)</a>
+      <a class="nav-chip" href="#sec-3">3. Katta yarim sharlar po‘stlog‘i (6 qavat)</a>
+      <a class="nav-chip" href="#sec-4">4. Vegetativ nerv sistemasi</a>
+      <a class="nav-chip" href="#sec-5">5. Vegetativ gangliy va Dogel</a>
+      <a class="nav-chip" href="#sec-6">6. Mikroskop rejimi (Preparatlar)</a>
+      <a class="nav-chip" href="#sec-7">7. Ustoz qiynasa (20 savol)</a>
+      <a class="nav-chip" href="#quiz-sec">8. 40 ta Interaktiv Test</a>
+      <a class="nav-chip" href="#flash-sec">9. 30 ta Flashcard</a>
+      <a class="nav-chip" href="#prof-sec">10. Professor rejimi & Mind-map</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-tag">ASOSIY MANBA: Q.R. To‘xtayev va boshq. «Gistologiya, sitologiya va embriologiya» (2019), IX bob (300–346-betlar)</div>
+      <h1>13-MASHG‘ULOT: NERV TIZIMI I</h1>
+      <p class="hero-sub">Bosh miya o‘zak qismining tuzilishi • Miyacha • Bosh miya po‘stloq qismining tuzilishi • Vegetativ nerv sistemasi</p>
+
+      <div class="learning-chain">
+        <span>👁️ MEN KO‘RAMAN</span> <span class="arrow">↓</span>
+        <span>🧠 TUSHUNAMAN</span> <span class="arrow">↓</span>
+        <span>⚙️ MANTIQINI ANGLAYMAN</span> <span class="arrow">↓</span>
+        <span>🔬 MIKROSKOPDA TANIYMAN</span> <span class="arrow">↓</span>
+        <span>🎤 O‘QITUVCHIGA GAPIRAMAN</span> <span class="arrow">↓</span>
+        <span>🧪 TESTDA TEKSHIRAMAN</span> <span class="arrow">↓</span>
+        <span>🏆 IMTIHONDA JAVOB BERAMAN</span>
+      </div>
+
+      <h3 style="font-size:1rem; margin-bottom:8px;">Bugungi mashg‘ulotda 4 ta asosiy tizimni tushunamiz:</h3>
+      <div class="roadmap-grid">
+        <a href="#sec-1" class="roadmap-card">
+          <h3>1️⃣ Bosh miya o‘zagi</h3>
+          <p>O‘rta miya, ko‘prik, uzunchoq miya, oraliq miya, yadrolar, o‘tkazuvchi yo‘llar va retikulyar formatsiya.</p>
+        </a>
+        <a href="#sec-2" class="roadmap-card">
+          <h3>2️⃣ Miyacha (Cerebellum)</h3>
+          <p>Molekulyar, ganglionar (Purkinye hujayralari) va donador qavatlar, moxsimon va o‘rmalovchi tolalar, «hayot daraxti».</p>
+        </a>
+        <a href="#sec-3" class="roadmap-card">
+          <h3>3️⃣ Bosh miya po‘stlog‘i</h3>
+          <p>Sitoarxitektonika (I–VI qavatlar), piramidasimon va Betz hujayralari, mieloarxitektonika.</p>
+        </a>
+        <a href="#sec-4" class="roadmap-card">
+          <h3>4️⃣ Vegetativ nerv sistemasi</h3>
+          <p>2 neyronli reflektor yoy, simpatik va parasimpatik qismlar, vegetativ gangliy, MIF va Dogel hujayralari.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 1: BOSH MIYA O'ZAGI -->
+    <!-- ========================================================= -->
+    <section id="sec-1" class="module-section theme-blue" data-topic="Bosh miya o‘zagi">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🧠 1-BO‘LIM: BOSH MIYA O‘ZAK QISMINING TUZILISHI</h2>
+          <div class="source-ref">Darslik manbasi: «Miya o‘zagi yoki stvoli» (316–320-betlar)</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-green" onclick="toggleOral('oral-1-short')">🎤 GAPIRISH (30–90 sek)</button>
+          <button class="btn btn-primary" onclick="toggleOral('oral-1-long')">🎤 KENGAYTIRILGAN JAVOB (2–3 daq)</button>
+        </div>
+      </div>
+
+      <!-- Mantiqiy zanjir -->
+      <div class="pipeline">
+        <span class="pipe-step active">TA’RIF</span>
+        <span class="pipe-step active">JOYLASHUVI</span>
+        <span class="pipe-step active">KULRANG/OQ MODDA</span>
+        <span class="pipe-step active">YADROLAR</span>
+        <span class="pipe-step active">TOLALAR</span>
+        <span class="pipe-step active">RETIKULYAR FORMATSIYA</span>
+        <span class="pipe-step active">VAZIFASI</span>
+      </div>
+
+      <!-- Og'zaki javoblar -->
+      <div id="oral-1-short" class="oral-box">
+        <span class="oral-badge">30–90 SONIYALIK TAYYOR JAVOB</span>
+        <p><strong>Ta’rif va tarkib:</strong> Darslikka ko‘ra, bosh miya o‘zagi (stvoli) tarkibiga uzunchoq miya, ko‘prik, miyacha hamda o‘rta va oraliq miyalarning tuzilmalari kiradi. U oq moddadan va oq modda ichida orolchalar shaklida joylashgan kulrang modda to‘plamlari — yadrolardan tuzilgan.</p>
+        <p><strong>Yadrolar va tuzilish:</strong> Miya o‘zagida ikki xil yadrolar farqlanadi: kalla nervlari yadrolari (harakatlantiruvchi, sezuvchi, vegetativ) va oraliq (o‘zgartiruvchi) yadrolar (masalan, pastki va yuqori olivalar, qizil yadro). O‘zakning markaziy qismida esa turli tomonga yo‘nalgan tolalar to‘ri va mayda-yirik multipolyar neyronlardan iborat retikulyar formatsiya joylashgan.</p>
+        <p><strong>Vazifasi:</strong> O‘tkazuvchi yo‘llar orqali bosh va orqa miyani bog‘laydi, hayotiy muhim reflektor markazlarni (nafas, yurak-tomir) va muskul tonusini boshqaradi.</p>
+      </div>
+
+      <div id="oral-1-long" class="oral-box">
+        <span class="oral-badge">2–3 DAQIQALIK KENGAYTIRILGAN JAVOB</span>
+        <p><strong>1. Umumiy tuzilish tamoyili:</strong> Orqa miyadan farqli o‘laroq, miya o‘zagida kulrang modda yaxlit «kapalak» shaklida emas, balki oq modda ichida alohida yadrolar ko‘rinishida joylashadi. Barcha yadrolar faoliyatiga ko‘ra harakatlantiruvchi, sezuvchi va assotsiativ guruhlarga bo‘lingan multipolyar neyronlardan tashkil topgan.</p>
+        <p><strong>2. Uzunchoq miya:</strong> IV qorincha tubini hosil qiluvchi dorsal qismida IX–XII juft kalla nervlari (til osti, qo‘shimcha, adashgan, til-yutqin) hamda dahliz-chig‘anoq nervining yadrolari yotadi. Oraliq yadrolardan pastki olivalar ajralib turadi. Ventral qismida kortiko-spinal tutamlar (uzunchoq miya piramidalari), yonida arqonsimon tanalar joylashadi. Markazida retikulyar formatsiya va avtomatizmga ega nafas markazi (inspirator va ekspirator neyronlar) bor.</p>
+        <p><strong>3. Ko‘prik:</strong> Dorsal (qopqoq) va ventral qismlarga bo‘linadi. Dorsal qismda o‘tkazuvchi yo‘llar, V–VII juft kalla nervlari yadrolari, retikulyar formatsiya hamda eshituv yo‘liga oid oraliq yadrolar (yuqori oliva, trapetsiyasimon tana, lateral ilmoq yadrolari) yotadi. Ventral qismda ko‘prikning xususiy yadrolari va piramida yo‘lining bo‘ylama tolalari joylashadi.</p>
+        <p><strong>4. O‘rta va oraliq miya:</strong> O‘rta miya tomi (to‘rt tepalik: rostral — ko‘ruv, qavatma-qavat tuzilgan; kaudal — eshituv, yadro tarzida), qopqog‘i (30 ga yaqin yadro, jumladan yirik va mayda hujayrali qismlardan iborat qizil yadro), melanin tutuvchi urchuqsimon neyronli qora modda va miya oyoqchalaridan tuzilgan. Oraliq miya ko‘ruv do‘mbog‘i (talamus) va 7 guruh yadrolardan iborat vegetativ markaz — gipotalamik sohani o‘z ichiga oladi.</p>
+      </div>
+
+      <!-- Savol-javob asosiy bloklar -->
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="info-card">
+          <h4>❓ Bosh miya o‘zagi nima va qaysi qismlardan iborat?</h4>
+          <p><strong>Darslik ta’rifi (316-bet):</strong> Miya o‘zagi (stvoli) tarkibiga <strong>uzunchoq miya, ko‘prik, miyacha hamda o‘rta va oraliq miyalarning</strong> tuzilmalari kiradi.</p>
+          <p style="margin-top:6px;">U oq moddadan va uning turli sohalarida joylashgan neyronlar to‘plami bo‘lgan kulrang modda orolchalari — <strong>yadrolardan</strong> iborat.</p>
+          <div class="extra-note">
+            <strong>💡 Qo‘shimcha tushuntirish:</strong> Klassik anatomiya darsliklarida miya o‘zagi deb ko‘pincha faqat uzunchoq miya, ko‘prik va o‘rta miya aytiladi, ammo gistologiya darsligimizda (316-bet) unga miyacha va oraliq miya tuzilmalari ham kiritilgan — imtihonda darslik ta’rifini ayting!
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>⚙️ Bosh miya o‘zagining mantiqiy sxemasi</h4>
+          <ul class="clean-list">
+            <li><strong>KULRANG MODDA → YADROLAR:</strong> Harakatlantiruvchi, sezuvchi va assotsiativ multipolyar neyronlar to‘plami. Ikki guruhga bo‘linadi:
+              <br>1) <em>Kalla nervlari yadrolari</em> (V–XII juftlar);
+              <br>2) <em>Oraliq (o‘zgartiruvchi) yadrolar</em> (olivalar, trapetsiyasimon tana, lateral ilmoq, qizil yadro va b.).</li>
+            <li><strong>OQ MODDA → O‘TKAZUVCHI YO‘LLAR:</strong> Miyelinli tolalardan iborat ko‘tariluvchi (afferent) va tushuvchi (efferent) traktlar.</li>
+            <li><strong>RETIKULYAR FORMATSIYA → INTEGRATIV / REFLEKTOR / VEGETATIV FUNKSIYALAR:</strong> MNS bo‘limlari faolligi darajasini boshqaradi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SVG Diagramma 1: Bosh miya o'zagi -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="810" height="250" rx="14" fill="#f8fbff" stroke="#cbd5e1"/>
+          <text x="410" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f294a">BOSH MIYA O‘ZAGI VA RETIKULYAR FORMATSIYA (O‘ZBEK LATIN SXEMASI)</text>
+
+          <!-- O'rta miya -->
+          <rect x="40" y="52" width="165" height="175" rx="12" fill="#dbeafe" stroke="#1d5bbf" stroke-width="2"/>
+          <text x="122" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f294a">O‘RTA MIYA</text>
+          <text x="122" y="96" text-anchor="middle" font-size="11" fill="#1e293b">• Tom (to‘rt tepalik)</text>
+          <text x="122" y="114" text-anchor="middle" font-size="11" fill="#1e293b">• Qopqoq (~30 yadro)</text>
+          <text x="122" y="132" text-anchor="middle" font-size="11" fill="#1e293b">• Qizil yadro</text>
+          <text x="122" y="150" text-anchor="middle" font-size="11" fill="#1e293b">• Qora modda (melanin)</text>
+          <text x="122" y="168" text-anchor="middle" font-size="11" fill="#1e293b">• Miya oyoqchalari</text>
+
+          <!-- Arrow 1 -->
+          <path d="M208 138 L234 138" stroke="#1d5bbf" stroke-width="3" marker-end="url(#arr)"/>
+          <!-- Ko'prik -->
+          <rect x="238" y="52" width="175" height="175" rx="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+          <text x="325" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f294a">KO‘PRIK</text>
+          <text x="325" y="96" text-anchor="middle" font-size="11" fill="#1e293b">Dorsal (qopqoq):</text>
+          <text x="325" y="112" text-anchor="middle" font-size="10.5" fill="#1e293b">V–VII yadrolar, yuqori oliva,</text>
+          <text x="325" y="126" text-anchor="middle" font-size="10.5" fill="#1e293b">trapetsiyasimon tana, lat. ilmoq</text>
+          <text x="325" y="148" text-anchor="middle" font-size="11" fill="#1e293b">Ventral qism:</text>
+          <text x="325" y="164" text-anchor="middle" font-size="10.5" fill="#1e293b">Ko‘prik xususiy yadrolari +</text>
+          <text x="325" y="178" text-anchor="middle" font-size="10.5" fill="#1e293b">piramida yo‘li tolalari</text>
+
+          <!-- Arrow 2 -->
+          <path d="M416 138 L442 138" stroke="#1d5bbf" stroke-width="3"/>
+          <!-- Uzunchoq miya -->
+          <rect x="446" y="52" width="175" height="175" rx="12" fill="#dcfce7" stroke="#137a55" stroke-width="2"/>
+          <text x="533" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f294a">UZUNCHOQ MIYA</text>
+          <text x="533" y="96" text-anchor="middle" font-size="11" fill="#1e293b">• IV qorincha tubi</text>
+          <text x="533" y="113" text-anchor="middle" font-size="11" fill="#1e293b">• IX–XII kalla nerv yadrolari</text>
+          <text x="533" y="130" text-anchor="middle" font-size="11" fill="#1e293b">• Pastki olivalar</text>
+          <text x="533" y="147" text-anchor="middle" font-size="11" fill="#1e293b">• Nafas markazi (insp/eksp)</text>
+          <text x="533" y="164" text-anchor="middle" font-size="11" fill="#1e293b">• Piramidalar, arqonsimon tana</text>
+
+          <!-- Retikulyar formatsiya bar across bottom -->
+          <rect x="40" y="193" width="581" height="26" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="330" y="210" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">↔ RETIKULYAR FORMATSIYA (Orqa miyadan talamus/gipotalamusgacha to‘rsimon tuzilma) ↔</text>
+
+          <!-- Oraliq miya -->
+          <rect x="640" y="52" width="150" height="175" rx="12" fill="#f3e8ff" stroke="#6336b8" stroke-width="2"/>
+          <text x="715" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f294a">ORALIQ MIYA</text>
+          <text x="715" y="98" text-anchor="middle" font-size="11" fill="#1e293b">• Ko‘ruv do‘mbog‘i</text>
+          <text x="715" y="114" text-anchor="middle" font-size="11" fill="#1e293b">(talamus yadrolari)</text>
+          <text x="715" y="136" text-anchor="middle" font-size="11" fill="#1e293b">• Gipotalamik soha</text>
+          <text x="715" y="152" text-anchor="middle" font-size="10.5" fill="#1e293b">(7 guruh vegetativ</text>
+          <text x="715" y="166" text-anchor="middle" font-size="10.5" fill="#1e293b">yadrolar)</text>
+        </svg>
+        <div class="diagram-caption">1-sxema. Miya o‘zagining asosiy qismlari va ularning yadro-tolali tuzilishi (darslikning 316–320-betlari asosida).</div>
+      </div>
+
+      <!-- Interaktiv kartalar: O'rta miya, Ko'prik, Uzunchoq miya, Retikulyar formatsiya -->
+      <h3 style="margin:14px 0 10px; font-size:1.05rem;">🔍 Qismlarni tanlang va gistologik tuzilishini oching:</h3>
+      <div class="tab-bar" id="stem-tabs">
+        <button class="tab-btn active" onclick="openTab('stem', 0, this)">1. O‘rta miya</button>
+        <button class="tab-btn" onclick="openTab('stem', 1, this)">2. Ko‘prik</button>
+        <button class="tab-btn" onclick="openTab('stem', 2, this)">3. Uzunchoq miya</button>
+        <button class="tab-btn" onclick="openTab('stem', 3, this)">4. Retikulyar formatsiya</button>
+        <button class="tab-btn" onclick="openTab('stem', 4, this)">5. Oraliq miya</button>
+      </div>
+
+      <div id="stem-0" class="tab-panel active">
+        <h4>O‘rta miya (Mesencephalon) — 319-bet</h4>
+        <ul class="clean-list">
+          <li><strong>Tarkibiy qismlari:</strong> 1) O‘rta miya tomi (to‘rt tepalik); 2) O‘rta miya qopqog‘i; 3) Qora modda; 4) Miya oyoqchalari.</li>
+          <li><strong>To‘rt tepalik:</strong> Tomning plastinkasidan, ikkita <em>rostral (yuqori)</em> va ikkita <em>kaudal (pastki)</em> tepachalardan tuzilgan. Rostral tepachalar (ko‘ruv analizatori qismi) — <strong>neyronlarning qavatma-qavat</strong> joylashganligi bilan ajralib turadi. Kaudal tepachalar (eshituv analizatori qismi) — <strong>yadro tarzida</strong> tuzilgan.</li>
+          <li><strong>O‘rta miya qopqog‘i:</strong> 30 ga yaqin yadro, shu jumladan <strong>qizil yadro</strong> joylashgan. Qizil yadro <em>yirik hujayrali</em> (oxirgi miya bazal gangliyalaridan impuls olib, rubrospinal trakt orqali orqa miyaga va kollaterallar orqali retikulyar formatsiyaga uzatadi) va <em>mayda hujayrali</em> (miyacha-qizil yadro yo‘li orqali miyachadan impuls olib, retikulyar formatsiyaga yuboradi) qismlardan iborat.</li>
+          <li><strong>Qora modda:</strong> Mayda urchuqsimon neyronlarida <strong>melanin</strong> pigmenti bo‘lganligi uchun shunday ataladi.</li>
+          <li><strong>Miya oyoqchalari:</strong> Katta yarim sharlardan kelgan miyelinli tolalardan hosil bo‘lgan.</li>
+        </ul>
+      </div>
+
+      <div id="stem-1" class="tab-panel">
+        <h4>Ko‘prik (Pons) — 318–319-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Bo‘linishi:</strong> Dorsal (qopqoq) va ventral qismlarga bo‘linadi.</li>
+          <li><strong>Dorsal qism (qopqoq):</strong> Uzunchoq miyaning o‘tkazuvchi yo‘llari, <strong>V–VII juft kalla nervlarining yadrolari</strong> (jumladan yuz va uch boshli nerv yadrolari) va ko‘prikning retikulyar formatsiyasi joylashadi.</li>
+          <li><strong>Ventral qism:</strong> Ko‘prikning xususiy yadrolari (kattaligi va shakli turlicha multipolyar neyronlar) hamda piramida yo‘lining bo‘ylama yo‘nalgan tolalari joylashgan.</li>
+          <li><strong>Oraliq yadrolari va eshituv yo‘li:</strong> Yuqori oliva yadrosi, trapetsiyasimon tana yadrosi va lateral ilmoq yadrosi. Chig‘anoqsimon tugun aksonlari uzunchoq miyaning oldingi/orqa chig‘anoqsimon yadrolarida tugaydi → oldingi chig‘anoqsimon yadrodan yuqori oliva va trapetsiyasimon tanaga boradi → ularning aksonlari <strong>lateral ilmoqni</strong> hosil qiladi → o‘rta miya tomining pastki tepaligi va medial tirsakli tanada tugaydi.</li>
+        </ul>
+      </div>
+
+      <div id="stem-2" class="tab-panel">
+        <h4>Uzunchoq miya (Medulla oblongata) — 316–318-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Kulrang modda va yadrolar:</strong> Aksariyat IV qorincha tubini hosil qiluvchi dorsal qismida IX–XII juft pastki kalla nervlari yadrolari (til osti, qo‘shimcha, adashgan, til-yutqin, shuningdek dahliz-chig‘anoq nervlari) joylashgan. Adashgan nervning (X juft) parasimpatik yadrolari tomirlar tonusi, bronxlar va yurak ishini boshqaradi.</li>
+          <li><strong>Oraliq yadrolar — Pastki olivalar:</strong> Pastki qo‘shimcha medial va orqa qo‘shimcha oliva yadrolari. Aksonlari miyacha va ko‘ruv do‘mbog‘i neyronlari bilan sinaps hosil qiluvchi yirik multipolyar neyronlar tutadi.</li>
+          <li><strong>Markaziy qism — Nafas markazi va retikulyar formatsiya:</strong> Nafas markazi ikki xil: <em>inspirator</em> (nafas oluvchi) va <em>ekspirator</em> (nafas chiqaruvchi) avtomatizmga ega neyronlardan tuzilgan (aksonlari diafragma va qovurg‘alararo mushaklar motoneyronlariga boradi).</li>
+          <li><strong>Oq modda:</strong> Asosan ventrolateral sohada. Ventral qismida <strong>kortiko-spinal tutamlar (uzunchoq miya piramidalari)</strong>, yonida <strong>arqonsimon tanalar</strong> (orqa miya-miyacha yo‘li tolalari), markazda esa ponasimon va ingichka tutam yadrolari aksonlari <strong>ichki yoysimon tolalar</strong> shaklida kesishib chok hosil qiladi.</li>
+        </ul>
+      </div>
+
+      <div id="stem-3" class="tab-panel">
+        <h4>Retikulyar formatsiya (To‘rsimon tuzilma) — 316–317-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Joylashuvi:</strong> Orqa miyaning yuqori qismidan boshlanib, uzunchoq miya, ko‘prik, o‘rta miya, ko‘ruv do‘mbog‘ining markaziy qismi va gipotalamusgacha cho‘ziladi.</li>
+          <li><strong>Gistologik tuzilishi:</strong> Turli tomonga yo‘nalgan ko‘p sonli nerv tolalari to‘r hosil qiladi, uning ichida multipolyar neyronlarning mayda guruhlari joylashadi.</li>
+          <li><strong>Neyron turlari:</strong> 1) <em>Mayda neyronlar</em> (ko‘pchilikni tashkil qiladi) — retikulyar formatsiya ichida ko‘p birikishlar hosil qiluvchi kalta aksonli. 2) <em>Yirik neyronlar</em> — aksonlari ko‘pincha <strong>bifurkatsiya</strong> hosil qilib, bir tarmog‘i pastga (orqa miyaga), ikkinchisi yuqoriga (talamus, bazal sohalar va katta yarim sharlarga) yo‘naladi.</li>
+          <li><strong>Funksiyasi:</strong> Murakkab reflektor markaz; MNS bo‘limlari faolligining dastlabki darajasini ko‘taradi yoki pasaytiradi, gamma-motoneyronlar orqali skelet mushaklari tonusini hamda nafas kabi stereotip harakatlarni nazorat qiladi.</li>
+        </ul>
+      </div>
+
+      <div id="stem-4" class="tab-panel">
+        <h4>Oraliq miya (Diencephalon) — 319–320-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Ko‘ruv do‘mbog‘i (Talamus):</strong> Oq moddaning yupqa qatlamlari bilan ajralgan va assotsiativ tolalar bilan bog‘langan ko‘pgina yadrolar tutadi. Ventral yadrolarda ko‘tariluvchi sezuvchi yo‘llar tugaydi; kaudal guruhida (yostiqchada) ko‘ruv yo‘li tolalari tugaydi.</li>
+          <li><strong>Gipotalamik soha:</strong> Talamusdan ventral tomonda joylashgan, mayda neyronlarga boy muhim vegetativ markaz (harorat, qon bosimi, suv, yog‘ almashinuvini boshqaradi). Odamda <strong>7 guruh yadrolardan</strong> tashkil topgan.</li>
+        </ul>
+      </div>
+
+      <!-- "NIMA UCHUN?" BLOKLARI -->
+      <div class="why-row">
+        <span>❓ <strong>Nima uchun uzunchoq miyaning kichik hajmli shikastlanishi hayot uchun o‘ta xavfli?</strong></span>
+        <button class="btn" onclick="toggleWhy(this)">Nega?</button>
+        <div class="why-answer">Chunki hajmi uncha katta bo‘lmagan uzunchoq miyada juda ko‘p hayotiy muhim markazlar (nafas markazi, adashgan nervning yurak va tomir tonusini boshqaruvchi parasimpatik yadrolari) hamda bosh va orqa miyani bog‘lovchi barcha asosiy o‘tkazuvchi yo‘llar zich to‘plangan (318-bet).</div>
+      </div>
+      <div class="why-row">
+        <span>❓ <strong>Nima uchun retikulyar formatsiyaning yirik neyronlari aksonlari bifurkatsiya hosil qiladi?</strong></span>
+        <button class="btn" onclick="toggleWhy(this)">Nega?</button>
+        <div class="why-answer">Chunki retikulyar formatsiya bir vaqtning o‘zida ham pastga — orqa miya motoneyronlari (ayniqsa gamma-motoneyronlar) tonusiga, ham yuqoriga — talamus va katta yarim sharlar po‘stlog‘ining uyg‘oqlik/faollik darajasiga bir xil integrativ ta’sir ko‘rsatishi kerak (317-bet).</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 2: MIYACHA -->
+    <!-- ========================================================= -->
+    <section id="sec-2" class="module-section theme-green" data-topic="Miyacha Purkinye">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🌿 2-BO‘LIM: MIYACHA (CEREBELLUM) VA UNING PO‘STLOG‘I</h2>
+          <div class="source-ref">Darslik manbasi: «Miyacha» (320–326-betlar, 9.7–9.9-rasmlar)</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-green" onclick="toggleOral('oral-2-short')">🎤 GAPIRISH (30–90 sek)</button>
+          <button class="btn btn-primary" onclick="toggleOral('oral-2-long')">🎤 KENGAYTIRILGAN JAVOB (2–3 daq)</button>
+        </div>
+      </div>
+
+      <div id="oral-2-short" class="oral-box">
+        <span class="oral-badge">30–90 SONIYALIK TAYYOR JAVOB</span>
+        <p><strong>Ta’rif va vazifa:</strong> Miyacha (cerebellum) uzunchoq miya va ko‘prikning ustida joylashgan bo‘lib, anglab olinmagan propriotseptiv va vestibulyar sezuvchanlikning bosh analizatori hisoblanadi; harakatning avtomatik koordinatsiyasi va muvozanatni saqlashga javob beradi.</p>
+        <p><strong>Tuzilishi:</strong> Tashqaridan kulrang modda (po‘stloq), ichkarida oq modda («hayot daraxti» — arbor vitae) va oq modda ichida markaziy yadrolardan tuzilgan. Po‘stlog‘ida 3 ta qavat bor: 1) tashqi molekulyar; 2) o‘rta ganglionar (noksimon Purkinye neyronlari); 3) ichki donador.</p>
+        <p><strong>Asosiy hujayra va preparat:</strong> Ganglionar qavatda qat’iy bir qator bo‘lib yirik (60×35 mkm) noksimon Purkinye hujayralari joylashadi. Ular po‘stloqdan chiqadigan yagona efferent (tormozlovchi) neyronlardir. Mikroskopda burmalangan yuzasi, 3 qavatli po‘stloq va bir qator noksimon hujayralari orqali darhol taniladi.</p>
+      </div>
+
+      <div id="oral-2-long" class="oral-box">
+        <span class="oral-badge">2–3 DAQIQALIK KENGAYTIRILGAN JAVOB</span>
+        <p><strong>1. Makro-mikro tuzilish va oyoqchalar:</strong> Miyacha miya o‘zagi bilan uch juft oyoqchalar (pastki, o‘rta va yuqorigi) tarkibidagi afferent va efferent yo‘llar orqali bog‘langan. Kattalarda burmalar hisobiga yuzasi 975–1500 sm² ga yetadi. Perpendikulyar kesmada «hayot daraxti» (arbor vitae) ko‘rinadi.</p>
+        <p><strong>2. Uch qavat va hujayra tarkibi:</strong>
+        <br>• <em>Molekulyar qavat (stratum moleculare):</em> Pastki 1/3 qismida mayda (10–12 mkm) savatsimon neyronlar (aksonlari Purkinye tanasi atrofida «nerv tolalarining savatchasi»ni hosil qiladi) va yuqorida mayda hamda yirik yulduzsimon neyronlar yotadi. Ikkalasi ham tormozlovchi.
+        <br>• <em>Ganglionar qavat (stratum neuronum piriformium):</em> Bir qator joylashgan yirik (60×35 mkm) noksimon Purkinye hujayralari. 2–3 ta dendriti to‘g‘ri burchak ostida egilib, bitta tekislikda (burmalarga perpendikulyar) molekulyar qavatga ko‘tariladi. Aksoni oq moddaga tushib, miyacha markaziy yadrolarida tormozlovchi sinaps hosil qiladi.
+        <br>• <em>Donador qavat (stratum granulosum):</em> Kichik (5–8 mkm) donacha neyronlar (3–4 ta qisqa dendriti «qush panjasi» kabi shoxlanib, moxsimon tolalar bilan «miyacha koptokchalari»ni hosil qiladi; aksoni molekulyar qavatda T-simon ajralib parallel tolalar beradi — po‘stloqdagi yagona qo‘zg‘atuvchi neyronlar), shuningdek tormozlovchi yirik yulduzsimon Golji neyronlari (kalta va uzun aksonli) va chegarada urchuqsimon gorizontal neyronlar mavjud.</p>
+        <p><strong>3. Afferent tolalar va neyronlar nisbati:</strong> Miyachaga <em>moxsimon tolalar</em> (bilvosita donacha hujayralar orqali qo‘zg‘atadi) va <em>o‘rmalovchi (lianasimon) tolalar</em> (bevosita Purkinye dendritlarini qo‘zg‘atadi) keladi. Bitta Purkinye hujayrasiga 1600 ta donacha, 3 ta savatsimon, 5 ta yulduzsimon va 0,3 ta Golji hujayrasi to‘g‘ri keladi (qo‘zg‘atuvchi va tormozlovchi neyronlar nisbati 1000:6).</p>
+      </div>
+
+      <!-- NIMA? QAYERDA? NIMA ISH QILADI? -->
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="info-card">
+          <h4>❓ NIMA?</h4>
+          <p>Anglab olinmagan propriotseptiv va vestibulyar sezuvchanlikning bosh analizatori. Yuzasi kattalarda <strong>975–1500 sm²</strong>.</p>
+        </div>
+        <div class="info-card">
+          <h4>📍 QAYERDA?</h4>
+          <p>Uzunchoq miya va ko‘prikning ustida joylashadi; ularga <strong>pastki, o‘rta va yuqorigi</strong> miyacha oyoqchalari orqali birikkan.</p>
+        </div>
+        <div class="info-card">
+          <h4>⚙️ NIMA ISH QILADI?</h4>
+          <p>Harakatning avtomatik koordinatsiyasi va tana muvozanatini saqlashga javob beradi. Purkinye hujayralari degeneratsiyasi harakat koordinatsiyasi buzilishiga olib keladi.</p>
+        </div>
+      </div>
+
+      <div class="memory-banner">
+        🧠 YODLASH FORMULASI: MOLEKULYAR ↓ PURKINYE (GANGLIONAR) ↓ DONADOR &nbsp;|&nbsp; «3 qavat + Purkinye hujayralari = MIYACHA»
+      </div>
+
+      <!-- SVG Diagramma 2 & 3: Miyacha 3 qavati va Purkinye hujayrasi -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 840 310" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="830" height="300" rx="14" fill="#f7fcf9" stroke="#bbf7d0"/>
+          <text x="420" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f294a">MIYACHA PO‘STLOG‘INING 3 QAVATI VA PURKINYE HUJAYRASI (DARSLIK 9.7–9.9-RASMLAR ASOSIDA)</text>
+
+          <!-- 1. Molekulyar qavat -->
+          <rect x="30" y="45" width="520" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="45" y="66" font-size="12.5" font-weight="bold" fill="#14532d">1. MOLEKULYAR QAVAT (stratum moleculare)</text>
+          <text x="45" y="84" font-size="11" fill="#1e293b">• Yulduzsimon neyronlar (mayda va yirik) — yuqori qismda</text>
+          <text x="45" y="100" font-size="11" fill="#1e293b">• Savatsimon neyronlar (10–12 mkm) — pastki 1/3 qismda (savatcha hosil qiladi)</text>
+          <text x="45" y="116" font-size="11" fill="#1e293b">• Parallel tolalar (donacha hujayra aksonlari T-simon tarmog‘i)</text>
+
+          <!-- 2. Ganglionar qavat -->
+          <rect x="30" y="130" width="520" height="65" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="45" y="150" font-size="12.5" font-weight="bold" fill="#92400e">2. GANGLIONAR QAVAT (stratum neuronum piriformium)</text>
+          <text x="45" y="168" font-size="11" fill="#1e293b">• Qat’iy BIR QATOR noksimon Purkinye hujayralari (60 × 35 mkm)</text>
+          <text x="45" y="184" font-size="11" fill="#1e293b">• Glial hujayralar (to‘q yadroli gliotsitlar — Bergmann tolalari)</text>
+
+          <!-- 3. Donador qavat -->
+          <rect x="30" y="200" width="520" height="85" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="45" y="220" font-size="12.5" font-weight="bold" fill="#0c4a6e">3. DONADOR QAVAT (stratum granulosum)</text>
+          <text x="45" y="237" font-size="11" fill="#1e293b">• Donacha neyronlar (5–8 mkm) — YAGONA qo‘zg‘atuvchi neyronlar («qush panjasi»)</text>
+          <text x="45" y="253" font-size="11" fill="#1e293b">• Miyacha koptokchalari (glomerulus cerebellaris: donacha dendrit + moxsimon tola)</text>
+          <text x="45" y="269" font-size="11" fill="#1e293b">• Yirik yulduzsimon Golji neyronlari + urchuqsimon gorizontal neyronlar</text>
+
+          <!-- Right panel: Purkinje neuron schematic -->
+          <rect x="570" y="45" width="245" height="240" rx="12" fill="#ffffff" stroke="#137a55" stroke-width="2"/>
+          <text x="692" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#137a55">PURKINYE NEYRONI</text>
+          <!-- Dendritic tree in molecular layer -->
+          <path d="M692 145 L692 122 L665 95 M692 122 L720 95 M678 108 L660 80 M678 108 L688 78 M706 108 L700 78 M706 108 L728 80" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+          <text x="692" y="75" text-anchor="middle" font-size="9.5" fill="#16a34a" font-weight="bold">2–3 dendrit (1 tekislikda)</text>
+          <!-- Pear-shaped soma -->
+          <path d="M692 142 C676 155, 672 178, 692 182 C712 178, 708 155, 692 142 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          <circle cx="692" cy="166" r="6" fill="#fff"/>
+          <text x="748" y="165" font-size="9.5" fill="#92400e" font-weight="bold">Noksimon tana</text>
+          <text x="748" y="177" font-size="9" fill="#92400e">(60×35 mkm)</text>
+          <!-- Axon down to white matter -->
+          <path d="M692 182 L692 260" stroke="#dc2626" stroke-width="2.5"/>
+          <path d="M692 220 L655 200 L655 172" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2" fill="none"/>
+          <text x="630" y="215" font-size="9" fill="#dc2626">Kollateral</text>
+          <text x="692" y="274" text-anchor="middle" font-size="9.5" fill="#dc2626" font-weight="bold">Akson → Oq modda (yadrolarga)</text>
+        </svg>
+        <div class="diagram-caption">2-sxema. Miyacha po‘stlog‘ining 3 qavati va noksimon Purkinye hujayrasining tuzilishi (320–325-betlar).</div>
+      </div>
+
+      <!-- Interaktiv 3 qavat explorer -->
+      <h3 style="margin:14px 0 10px; font-size:1.05rem;">🔬 Miyacha po‘stlog‘ining 3 qavati va oq moddasini bosing:</h3>
+      <div class="tab-bar" id="cereb-tabs">
+        <button class="tab-btn active" onclick="openTab('cereb', 0, this)">1. Molekulyar qavat</button>
+        <button class="tab-btn" onclick="openTab('cereb', 1, this)">2. Ganglionar qavat (Purkinye)</button>
+        <button class="tab-btn" onclick="openTab('cereb', 2, this)">3. Donador qavat</button>
+        <button class="tab-btn" onclick="openTab('cereb', 3, this)">4. Afferent tolalar va Glia</button>
+        <button class="tab-btn" onclick="openTab('cereb', 4, this)">5. Oq modda («Hayot daraxti»)</button>
+      </div>
+
+      <div id="cereb-0" class="tab-panel active">
+        <h4>1. Tashqi molekulyar qavat (stratum moleculare) — 322-bet</h4>
+        <ul class="clean-list">
+          <li><strong>Asosiy hujayralari:</strong> Savatsimon neyronlar (neuronum corbiferum) va yulduzsimon neyronlar (neuronum stellatum — mayda va yirik turlari).</li>
+          <li><strong>Savatsimon neyronlar:</strong> Qavatning pastki 1/3 qismida joylashgan mayda (10–12 mkm), noto‘g‘ri shakldagi hujayralar. Uzun ingichka dendritlari burmalarga ko‘ndalang tekislikda tarmoqlanadi. Uzun aksonlari burmalarga ko‘ndalang va Purkinye neyronlari ustida parallel yo‘nalib, pastga tushuvchi kollaterallar beradi va Purkinye tanasini o‘rab <strong>nerv tolalarining savatchasini (corbis neurofibrarum)</strong> hosil qiladi.</li>
+          <li><strong>Yulduzsimon neyronlar:</strong> Savatsimon hujayralardan yuqorida joylashadi. Mayda yulduzsimonlar Purkinye dendritlarida sinaps hosil qiladi; yirik yulduzsimonlarning ayrim akson shoxlari Purkinye tanasigacha yetib borib savatchalar tarkibiga qo‘shiladi.</li>
+          <li><strong>Vazifasi:</strong> Ikkalasi ham <strong>tormozlovchi</strong> oraliq neyronlar bo‘lib, Purkinye hujayralari qo‘zg‘alishini po‘stloqning tor diskret zonalari bilan chegaralaydi.</li>
+        </ul>
+      </div>
+
+      <div id="cereb-1" class="tab-panel">
+        <h4>2. O‘rta ganglionar yoki noksimon neyronlar qavati (stratum neuronum piriformium) — 321–322, 326-bet</h4>
+        <ul class="clean-list">
+          <li><strong>Joylashuvi:</strong> Molekulyar va donador qavatlar orasida <strong>qat’iy bir qator</strong> bo‘lib joylashgan.</li>
+          <li><strong>Shakli va o‘lchami:</strong> Yirik (<strong>60 × 35 mkm</strong>) noksimon tana (Purkinye hujayrasi).</li>
+          <li><strong>Dendritlari:</strong> Tanasining yuqori qismidan odatda 2–3 ta dendrit chiqib, darhol to‘g‘ri burchak ostida egiladi, molekulyar qavatni teshib o‘tib kuchli shoxlanadi. Barcha shoxchalari <strong>bitta tekislikda, burmalar yo‘nalishiga perpendikulyar</strong> joylashadi (shuning uchun ko‘ndalang va bo‘ylama kesmalarda turlicha ko‘rinadi).</li>
+          <li><strong>Aksoni:</strong> Tanasining ostki qismidan chiqib, donador qavat orqali oq moddaga o‘tadi va miyacha markaziy yadrolari bilan <strong>tormozlovchi sinapslar</strong> hosil qiladi. Donador qavat ichida aksonidan qaytuvchi kollaterallar chiqib, qo‘shni Purkinye hujayralarida sinaps hosil qiladi.</li>
+          <li><strong>Funksional ahamiyati:</strong> Miyacha po‘stlog‘ining yagona efferent neyroni; po‘stloq osti yadrolariga tormozlovchi signallar yuboradi.</li>
+        </ul>
+      </div>
+
+      <div id="cereb-2" class="tab-panel">
+        <h4>3. Ichki donador qavat (stratum granulosum) — 322–324-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>1) Donacha neyronlar (neuronum granuloformis):</strong> Kichik (<strong>5–8 mkm</strong>), dumaloq perikarioni yirik yadro bilan to‘lgan. 3–4 ta kalta dendriti shu qavatda <strong>«qushlarning panjasi»</strong>ga o‘xshab shoxlanib, afferent moxsimon tolalar bilan <strong>«miyacha koptokchalari» (glomerulus cerebellaris)</strong>ni hosil qiladi. Aksonlari molekulyar qavatga ko‘tarilib, <strong>T shaklida</strong> burmalar bo‘ylab yuzaga parallel ikki tomonga ajraladi (parallel tolalar). Bular miyacha po‘stlog‘idagi <strong>YAGONA qo‘zg‘atuvchi</strong> neyronlardir!</li>
+          <li><strong>2) Yirik yulduzsimon Golji neyronlari (neuronum stellatum magnum):</strong> Tormozlovchi hujayralar. Ikki turi bor:
+            <br>• <em>Kalta aksonli:</em> Ganglionar qavat yaqinida yotadi; dendritlari molekulyar qavatdagi parallel tolalar bilan, aksonlari esa miyacha koptokchalarida donacha hujayra dendritlarining oxirgi shoxlarida (moxsimon tola sinapsidan oldinroqda) tormozlovchi sinaps hosil qiladi.
+            <br>• <em>Uzun aksonli:</em> Aksoni oq moddaga chiqib, po‘stloqning turli sohalari orasidagi aloqani ta’minlaydi.</li>
+          <li><strong>3) Urchuqsimon gorizontal neyronlar:</strong> Donador va ganglionar qavatlar chegarasida yotadi; ikki tomonga gorizontal dendritlar beradi, aksoni oq moddaga o‘tadi.</li>
+        </ul>
+      </div>
+
+      <div id="cereb-3" class="tab-panel">
+        <h4>4. Miyacha afferent tolalari, neyronlar nisbati va neyrogliya — 324–326-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Moxsimon tolalar:</strong> Oliva-miyacha va ko‘prik-miyacha yo‘llari tarkibida keladi. Donador qavat koptokchalarida donacha hujayra dendritlari bilan sinaps hosil qilib, Purkinye hujayralariga <strong>bilvosita</strong> qo‘zg‘atuvchi ta’sir ko‘rsatadi.</li>
+          <li><strong>O‘rmalovchi (lianasimon) tolalar:</strong> Orqa miya-miyacha va dahliz-miyacha yo‘llari bilan keladi. Donador qavatdan o‘tib, Purkinye neyronlariga jipslashadi va ularning dendritlari bo‘ylab yoyilib, <strong>bevosita</strong> qo‘zg‘atuvchi sinaps hosil qiladi.</li>
+          <li><strong>Neyronlar soni nisbati:</strong> 1 ta Purkinye hujayrasiga <strong>1600 ta</strong> donacha, <strong>3 ta</strong> savatsimon, <strong>5 ta</strong> yulduzsimon va <strong>0,3 ta</strong> Golji hujayrasi to‘g‘ri keladi. Qo‘zg‘atuvchi (donacha) va tormozlovchi neyronlar nisbati <strong>1000 : 6</strong>.</li>
+          <li><strong>Neyrogliya:</strong> Donador qavatda tolali va protoplazmatik astrotsitlar; barcha qavatlarda (ayniqsa donador qavat va oq moddada) oligodendrogliotsitlar; ganglionar qavatda Purkinye hujayralari orasida o‘simtalari molekulyar qavatning glial tayanch tolalarini (<em>gliofibra sustentans</em>) hosil qiluvchi qoramtir yadroli gliotsitlar; molekulyar va ganglionar qavatlarda mikrogliya joylashadi.</li>
+        </ul>
+      </div>
+
+      <div id="cereb-4" class="tab-panel">
+        <h4>5. Miyacha oq moddasi («Hayot daraxti») va oyoqchalari — 320, 326-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>«Hayot daraxti» (Arbor vitae):</strong> Har bir burmaning markazida oq moddaning yupqa qatlami mavjud bo‘lib, ustidan yaxlit po‘stloq hosil qiluvchi kulrang modda qavati bilan qoplangan. Perpendikulyar kesmalarda egat va pushtalar daraxt shoxlariga o‘xshash «hayot daraxti» ko‘rinishini hosil qiladi.</li>
+          <li><strong>Markaziy yadrolar:</strong> Oq modda ichida kulrang moddaning kamchilik qismi yadrolar sifatida yotadi (316-betda sanalgan: <em>tishsimon yadro, po‘kaksimon yadro, chodirning yadrosi, sharsimon yadro</em>).</li>
+          <li><strong>Miyacha oyoqchalari:</strong> Oq modda miyachani bosh miyaning qo‘shni bo‘limlari bilan bog‘lab turuvchi miyacha oyoqchalariga davom etadi. Ular miyachaga kelayotgan va undan ketayotgan o‘tkazuvchi yo‘llardan iborat bo‘lib, <strong>pastki, o‘rta va yuqorigi oyoqchalar</strong> farq qilinadi.</li>
+        </ul>
+      </div>
+
+      <div class="why-row">
+        <span>❓ <strong>Nima uchun Purkinye hujayrasining dendritlari ko‘ndalang kesmada keng shoxlangan daraxtdek, bo‘ylama kesmada esa ingichka ustundek ko‘rinadi?</strong></span>
+        <button class="btn" onclick="toggleWhy(this)">Nega?</button>
+        <div class="why-answer">Chunki Purkinye hujayralari dendritlarining hamma shoxchalari bitta yassi tekislikda, miyacha burmalari yo‘nalishiga perpendikulyar joylashadi (321-bet). Shuning uchun burmalarga ko‘ndalang kesmada dendrit daraxtining butun kengligi, bo‘ylama kesmada esa faqat uning yon qirrasi ko‘rinadi.</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 3: BOSH MIYA KATTA YARIM SHARLARI PO'STLOG'I -->
+    <!-- ========================================================= -->
+    <section id="sec-3" class="module-section theme-purple" data-topic="Bosh miya po‘stlog‘i Piramidasimon Betz">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🔬 3-BO‘LIM: BOSH MIYA KATTA YARIM SHARLARI PO‘STLOG‘I</h2>
+          <div class="source-ref">Darslik manbasi: «Bosh miya yarim sharlari po‘stlog‘i» (327–332-betlar, 9.10-rasm)</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-green" onclick="toggleOral('oral-3-short')">🎤 GAPIRISH (30–90 sek)</button>
+          <button class="btn btn-purple" onclick="toggleOral('oral-3-long')">🎤 KENGAYTIRILGAN JAVOB (2–3 daq)</button>
+        </div>
+      </div>
+
+      <div id="oral-3-short" class="oral-box">
+        <span class="oral-badge">30–90 SONIYALIK TAYYOR JAVOB</span>
+        <p><strong>Ta’rif va umumiy ma’lumot:</strong> Bosh miya katta yarim sharlari po‘stlog‘i (neokorteks) qalinligi 3 mm atrofida (oldingi markaziy pushtada 5 mm gacha) bo‘lgan kulrang modda qatlami bo‘lib, 10–14 mlrd nerv hujayrasini tutadi va nerv impulslarini analiz-sintez qilish oliy markazidir.</p>
+        <p><strong>Sitoarxitektonika (6 qavat):</strong> Yuzadan oq moddaga tomon 6 qavat ajratiladi: I — molekulyar; II — tashqi donador; III — piramidasimon neyronlar; IV — ichki donador; V — ganglionar; VI — polimorf hujayralar qavati.</p>
+        <p><strong>Asosiy hujayra:</strong> Po‘stloqning eng o‘ziga xos hujayralari piramidasimon neyronlardir. V ganglionar qavatda (ayniqsa oldingi markaziy burmada) 1874-yilda V.A. Bets topgan gigant piramidalar (120–140 × 80 mkm) joylashib, kortiko-spinal va kortiko-nuklear yo‘llarni boshlaydi.</p>
+      </div>
+
+      <div id="oral-3-long" class="oral-box">
+        <span class="oral-badge">2–3 DAQIQALIK KENGAYTIRILGAN JAVOB</span>
+        <p><strong>1. Taraqqiyot va umumiy tuzilish:</strong> Neokorteks oxirgi miyaning ventrikulyar germinativ zonasidan rivojlanadi; neyroblastlar radial gliotsitlarning vertikal tolalari bo‘ylab ko‘chib, ontogenetik ustunchalarni (mini- va makroustunchalar) hosil qiladi. Embriogenezning 6-oyida avval I va VI qavatlar, 8-oyida ular orasiga yorib kirib V, IV, III va II qavatlar differensiallashadi.</p>
+        <p><strong>2. Sitoarxitektonikaning 6 qavati:</strong> I — molekulyar (mayda urchuqsimon assotsiativ neyronlar va tolalarning tangensial chigali); II — tashqi donador (Ø ~10 mkm mayda dumaloq, ko‘p burchakli, piramidasimon va yulduzsimon neyronlar); III — piramidasimon (eng keng qavat, hujayralar tashqaridan ichkariga 10–40 mkm gacha kattalashadi); IV — ichki donador (mayda yulduzsimon neyronlar va ko‘p gorizontal tolalar; ko‘ruv sohasida kuchli, oldingi markaziy burmada deyarli yo‘q); V — ganglionar (yirik piramidalar va Betsning gigant piramidalari: bo‘yi 120–140 mkm, eni 80 mkm, yirik xromatofil modda bo‘laklariga ega); VI — polimorf (asosan urchuqsimon hujayralar).</p>
+        <p><strong>3. Po‘stloq tiplari va mieloarxitektonika:</strong> Harakat zonasida (oldingi markaziy burma) III, V, VI qavatlar kuchli, II va IV kuchsiz — bu <em>agranulyar tip</em>. Sezuvchi markazlarda (ko‘ruv, eshituv, hidlov) II va IV qavatlar kuchli — <em>granulyar tip</em>. Mieloarxitektonikada assotsiativ, komissural va proyeksion tolalar hamda IV–V qavatlar sathida tashqi va ichki tangensial tasmalar farqlanadi.</p>
+      </div>
+
+      <!-- Umumiy ko'rsatkichlar -->
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="info-card">
+          <h4>📏 Qalinligi va Hujayra soni</h4>
+          <p>O‘rtacha qalinligi <strong>3 mm</strong> atrofida; oldingi markaziy pushtada <strong>5 mm</strong> gacha yetadi. Po‘stloqda <strong>10–14 mlrd</strong> nerv hujayrasi mavjud (327-bet).</p>
+        </div>
+        <div class="info-card">
+          <h4>🧬 Embrional rivojlanishi</h4>
+          <p>Ventrikulyar germinativ zonadan radial gliotsitlar bo‘ylab ko‘chadi. <strong>6-oyda</strong> avval I va VI qavatlar, <strong>8-oyda</strong> V, IV, III va II qavatlar shakllanadi (327–328-bet).</p>
+        </div>
+        <div class="info-card">
+          <h4>⚖️ Agranulyar vs Granulyar tip</h4>
+          <p><strong>Agranulyar tip:</strong> oldingi markaziy burma (III, V, VI kuchli; II, IV sust).<br><strong>Granulyar tip:</strong> ko‘ruv, eshituv, hidlov markazlari (II va IV qavatlar o‘ta kuchli rivojlangan).</p>
+        </div>
+      </div>
+
+      <!-- SVG Diagramma 4 & 5: Po'stloqning 6 qavati va Piramidasimon neyron -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 840 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="830" height="320" rx="14" fill="#faf7ff" stroke="#ddd6fe"/>
+          <text x="420" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f294a">KATTA YARIM SHARLAR PO‘STLOG‘INING 6 QAVATI VA PIRAMIDASIMON NEYRON (DARSLIK 9.10-RASM)</text>
+
+          <!-- 6 Layers -->
+          <rect x="30" y="45" width="490" height="38" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+          <text x="42" y="68" font-size="12" font-weight="bold" fill="#4c1d95">I. Molekulyar qavat (lamina molecularis) — tangensial chigal, urchuqsimon neyronlar</text>
+
+          <rect x="30" y="88" width="490" height="38" rx="6" fill="#ddd6fe" stroke="#7c3aed"/>
+          <text x="42" y="111" font-size="12" font-weight="bold" fill="#4c1d95">II. Tashqi donador qavat (lamina granularis externa) — Ø ~10 mkm mayda neyronlar</text>
+
+          <rect x="30" y="131" width="490" height="46" rx="6" fill="#c4b5fd" stroke="#6d28d9"/>
+          <text x="42" y="152" font-size="12" font-weight="bold" fill="#3b0764">III. Piramidasimon neyronlar qavati (lamina piramidalis) — eng keng (10–40 mkm)</text>
+          <text x="42" y="168" font-size="10.5" fill="#1e293b">Assotsiativ va komissural tolalar hosil qiladi</text>
+
+          <rect x="30" y="182" width="490" height="38" rx="6" fill="#ddd6fe" stroke="#7c3aed"/>
+          <text x="42" y="205" font-size="12" font-weight="bold" fill="#4c1d95">IV. Ichki donador qavat (lamina granularis interna) — yulduzsimon + tashqi tasma</text>
+
+          <rect x="30" y="225" width="490" height="48" rx="6" fill="#a78bfa" stroke="#5b21b6" stroke-width="2"/>
+          <text x="42" y="246" font-size="12" font-weight="bold" fill="#1e1b4b">V. Ganglionar qavat (lamina ganglionaris) — yirik piramidalar + BETZ (120–140×80 mkm)</text>
+          <text x="42" y="263" font-size="10.5" fill="#1e1b4b">Kortiko-spinal va kortiko-nuklear effektor yo‘llar + ichki tangensial tasma</text>
+
+          <rect x="30" y="278" width="490" height="38" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+          <text x="42" y="301" font-size="12" font-weight="bold" fill="#4c1d95">VI. Polimorf hujayralar qavati (lamina multiformis) — urchuqsimon neyronlar</text>
+
+          <!-- Right panel: Pyramidal neuron -->
+          <rect x="545" y="45" width="270" height="271" rx="12" fill="#ffffff" stroke="#6336b8" stroke-width="2"/>
+          <text x="680" y="67" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#6336b8">PIRAMIDASIMON NEYRON</text>
+          <!-- Apical dendrite -->
+          <path d="M680 135 L680 85 M680 95 L662 78 M680 95 L698 78" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="752" y="92" font-size="9.5" fill="#16a34a" font-weight="bold">Apikal (bosh) dendrit</text>
+          <text x="752" y="104" font-size="9" fill="#16a34a">(I qavatgacha boradi)</text>
+          <!-- Triangular Soma -->
+          <polygon points="680,135 648,205 712,205" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/>
+          <circle cx="680" cy="180" r="9" fill="#fff" stroke="#5b21b6"/>
+          <text x="755" y="170" font-size="9.5" fill="#4c1d95" font-weight="bold">Piramida tana</text>
+          <text x="755" y="182" font-size="9" fill="#4c1d95">(Tigroid modda)</text>
+          <!-- Basal dendrites -->
+          <path d="M648 205 L622 222 M712 205 L738 222 M658 180 L632 175 M702 180 L728 175" stroke="#0284c7" stroke-width="2"/>
+          <text x="598" y="236" font-size="9.5" fill="#0284c7" font-weight="bold">Yon va bazal dendritlar</text>
+          <!-- Axon from base -->
+          <path d="M680 205 L680 292" stroke="#dc2626" stroke-width="2.5"/>
+          <path d="M680 250 L720 242" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="748" y="246" font-size="9" fill="#dc2626">Kollateral</text>
+          <text x="680" y="307" text-anchor="middle" font-size="9.5" fill="#dc2626" font-weight="bold">Akson (doimo asosidan oq moddaga)</text>
+        </svg>
+        <div class="diagram-caption">3-sxema. Katta yarim sharlar po‘stlog‘ining 6 qavati va piramidasimon neyron tuzilishi (328–331-betlar).</div>
+      </div>
+
+      <!-- Interactive 6-Layer Explorer -->
+      <h3 style="margin:14px 0 10px; font-size:1.05rem;">🧬 Po‘stloqning 6 qavati (Layer Explorer — yuzadan ichkariga):</h3>
+      <div class="tab-bar" id="cortex-tabs">
+        <button class="tab-btn active" onclick="openTab('cortex', 0, this)">I. Molekulyar</button>
+        <button class="tab-btn" onclick="openTab('cortex', 1, this)">II. Tashqi donador</button>
+        <button class="tab-btn" onclick="openTab('cortex', 2, this)">III. Piramidasimon</button>
+        <button class="tab-btn" onclick="openTab('cortex', 3, this)">IV. Ichki donador</button>
+        <button class="tab-btn" onclick="openTab('cortex', 4, this)">V. Ganglionar (Betz)</button>
+        <button class="tab-btn" onclick="openTab('cortex', 5, this)">VI. Polimorf</button>
+        <button class="tab-btn" onclick="openTab('cortex', 6, this)">Mieloarxitektonika</button>
+      </div>
+
+      <div id="cortex-0" class="tab-panel active">
+        <h4>I — Molekulyar qavat (lamina molecularis) — 328-bet</h4>
+        <ul class="clean-list">
+          <li><strong>Asosiy hujayralar:</strong> Oz miqdorda urchuqsimon shakldagi mayda assotsiativ neyronlar.</li>
+          <li><strong>Tolalar:</strong> Ushbu neyronlarning aksonlari molekulyar qavat nerv tolalarining <strong>tangensial chigali</strong> tarkibida miya yuzasiga parallel o‘tadi. Biroq chigal tolalarining asosiy qismini pastki qavat hujayralarining (masalan, piramidasimon va polimorf neyronlarning) apikal dendritlari tashkil qiladi.</li>
+          <li><strong>Mikroskopda ko‘rinishi:</strong> Eng yuzada joylashgan ochroq, hujayralari siyrak, tolalarga boy chiziq.</li>
+        </ul>
+      </div>
+
+      <div id="cortex-1" class="tab-panel">
+        <h4>II — Tashqi donador qavat (lamina granularis externa) — 328–329-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Asosiy hujayralar va shakli:</strong> Diametri <strong>10 mkm</strong> atrofida bo‘lgan mayda dumaloq, ko‘p burchakli, piramidasimon va yulduzsimon shakldagi neyronlar.</li>
+          <li><strong>O‘simtalari:</strong> Dendritlari molekulyar qavatga ko‘tariladi; aksonlari yo oq moddaga o‘tib ketadi, yoki aylana hosil qilib qaytib molekulyar qavatning tangensial chigaliga qo‘shiladi.</li>
+          <li><strong>Funksiyasi:</strong> Po‘stloq ichidagi assotsiativ bog‘lanishlarni ta’minlaydi.</li>
+        </ul>
+      </div>
+
+      <div id="cortex-2" class="tab-panel">
+        <h4>III — Piramidasimon neyronlar qavati (lamina piramidalis) — 329-bet</h4>
+        <ul class="clean-list">
+          <li><strong>Xususiyati:</strong> Katta yarim sharlar po‘stlog‘ining <strong>eng keng qavati</strong>; ayniqsa oldingi markaziy burmada yaxshi rivojlangan.</li>
+          <li><strong>Hujayralar kattaligi:</strong> Qavatning tashqi sohasidan ichkarisiga tomon <strong>10–40 mkm</strong> atrofida asta-sekin kattalashib boradi.</li>
+          <li><strong>Piramida neyron tuzilishi:</strong> Uchidan <em>bosh (apikal) dendrit</em> chiqib molekulyar qavatgacha yetadi; yon yuzalari va asosidan kalta <em>bazal dendritlar</em> chiqib qo‘shni hujayralar bilan sinaps hosil qiladi. <em>Aksoni</em> doimo asosidan chiqadi: mayda hujayralarniki po‘stloqda qoladi, yirikroqlariniki oq moddaga o‘tuvchi <strong>assotsiativ yoki komissural yo‘llarni</strong> hosil qiladi.</li>
+        </ul>
+      </div>
+
+      <div id="cortex-3" class="tab-panel">
+        <h4>IV — Ichki donador qavat (lamina granularis interna) — 329, 332-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Asosiy hujayralar:</strong> Mayda yulduzsimon hujayralar.</li>
+          <li><strong>Tolalar:</strong> Tarkibida gorizontal tolalar juda ko‘p; bu yerda miyelinli nerv tolalarining <strong>tashqi tangensial tasmasi</strong> joylashgan (impulsni po‘stloq bo‘ylab keng tarqatadi).</li>
+          <li><strong>Hududiy farqi:</strong> Po‘stloqning ko‘ruv sohasida juda yaxshi rivojlangan, oldingi markaziy burmada esa deyarli bo‘lmasligi mumkin.</li>
+        </ul>
+      </div>
+
+      <div id="cortex-4" class="tab-panel">
+        <h4>V — Ganglionar qavat (lamina ganglionaris) va BETZ HUJAYRALARI — 329–330-betlar</h4>
+        <ul class="clean-list">
+          <li><strong>Asosiy hujayralar:</strong> Yirik piramidasimon hujayralar.</li>
+          <li><strong>Betsning gigant piramidalari:</strong> Oldingi markaziy burmada (harakatlantiruvchi zonada) 1874-yilda kiyevlik anatom <strong>V.A. Bets</strong> tomonidan topilgan. O‘lchami juda yirik: <strong>bo‘yiga 120–140 mkm, eniga 80 mkm</strong> ga yetadi. Sitoplazmasida <strong>xromatofil moddaning yirik parchalarini</strong> tutadi.</li>
+          <li><strong>Aksonlari va yo‘llari:</strong> Oq moddaga o‘tib, <strong>po‘stloq-orqa miya (kortiko-spinal)</strong> va <strong>po‘stloq-yadro (kortiko-nuklear)</strong> effektor yo‘llarning asosiy qismini tashkil qiladi va motor yadrolarda tugaydi.</li>
+          <li><strong>Kollaterallari:</strong> Po‘stloqdan chiqishdan oldin po‘stloqning o‘ziga tormozlovchi impulslar yuboruvchi kollaterallar beradi; shuningdek yo‘l-yo‘l tanaga, qizil yadroga, retikulyar formatsiyaga, ko‘prik va pastki olivalarga kollaterallar yuboradi (bu orqali miyacha ham bir vaqtda xabardor qilinadi).</li>
+          <li><strong>Tangensial tola:</strong> Bu qavat sathida miyelinli tolalarning <strong>ichki tangensial tasmasi</strong> yotadi.</li>
+        </ul>
+      </div>
+
+      <div id="cortex-5" class="tab-panel">
+        <h4>VI — Polimorf hujayralar qavati (lamina multiformis) — 330-bet</h4>
+        <ul class="clean-list">
+          <li><strong>Asosiy hujayralar:</strong> Turli shakldagi, ko‘proq <strong>urchuqsimon neyronlardan</strong> tashkil topgan.</li>
+          <li><strong>Qavat ichi farqi:</strong> Tashqi sohasida yirikroq hujayralar, ichki sohasida esa maydaroq va bir-biridan uzoqroq joylashgan neyronlar bor.</li>
+          <li><strong>O‘simtalari:</strong> Aksonlari bosh miyaning efferent yo‘llari tarkibida oq moddaga ketadi; dendritlari molekulyar qavatgacha yetib boradi.</li>
+        </ul>
+      </div>
+
+      <div id="cortex-6" class="tab-panel">
+        <h4>Bosh miya po‘stlog‘ining mieloarxitektonikasi — 332-bet</h4>
+        <ul class="clean-list">
+          <li><strong>1. Assotsiativ tolalar:</strong> Bitta yarim shar po‘stlog‘idagi turli sohalarni bir-biri bilan bog‘laydi.</li>
+          <li><strong>2. Komissural tolalar:</strong> Ikkala yarim sharlardagi turli markazlarni o‘zaro bog‘laydi.</li>
+          <li><strong>3. Proyeksion tolalar:</strong> Ham afferent (sezuvchi), ham efferent (harakatlantiruvchi) tolalar bo‘lib, po‘stloqni MNSning quyi qismlarida yotuvchi yadrolar bilan bog‘laydi; piramidasimon qavatda tugaydigan <strong>radial nurlarni</strong> hosil qiladi.</li>
+          <li><strong>Tangensial tolalar:</strong> I qavatdagi tangensial chigaldan tashqari, IV va V qavatlar sathida miyelinli nerv tolalarining <strong>tashqi va ichki tangensial tasmalari</strong> joylashgan.</li>
+        </ul>
+      </div>
+
+      <!-- "QAVATNI TANI" 10 TA INTERAKTIV MASHQ -->
+      <div class="info-card" style="margin-top:16px;">
+        <h4>⚡ «QAVATNI TANI» — 10 ta Interaktiv Mashq</h4>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">Tavsifni o‘qing va katta yarim sharlar po‘stlog‘ining qaysi qavati (I–VI) ekanini tanlang:</p>
+        <div id="layer-drill-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 4: VEGETATIV NERV SISTEMASI -->
+    <!-- ========================================================= -->
+    <section id="sec-4" class="module-section theme-orange" data-topic="Vegetativ nerv sistemasi Simpatik Parasimpatik">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>⚡ 4-BO‘LIM: VEGETATIV (AVTONOM) NERV SISTEMASI</h2>
+          <div class="source-ref">Darslik manbasi: «Reflektor yoy» (300–301-betlar) va «Vegetativ nerv sistemasi» (332–338-betlar)</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-green" onclick="toggleOral('oral-4-short')">🎤 GAPIRISH (30–90 sek)</button>
+          <button class="btn btn-orange" onclick="toggleOral('oral-4-long')">🎤 KENGAYTIRILGAN JAVOB (2–3 daq)</button>
+        </div>
+      </div>
+
+      <div id="oral-4-short" class="oral-box">
+        <span class="oral-badge">30–90 SONIYALIK TAYYOR JAVOB</span>
+        <p><strong>Ta’rif:</strong> Vegetativ nerv sistemasi hazm organlari motorikasi va sekretsiyasi, ko‘z silliq mushaklari, qon tomir tonusi, yurak ishi, bronxlar, ter ajralishi va modda almashinuvi kabi ixtiyorsiz visseral faoliyatlarni boshqaradi.</p>
+        <p><strong>Reflektor yoy xususiyati:</strong> Somatik reflektor yoydan farqli o‘laroq, vegetativ yoyning effektor qismi <strong>ikki neyronli</strong>: birinchi (preganglionar) neyron MNSning vegetativ yadrosida, ikkinchi (postganglionar) neyron esa periferik vegetativ gangliyda joylashadi.</p>
+        <p><strong>Bo‘linishi:</strong> Simpatik (o‘tkir stressga moslashuv; markazi orqa miya ko‘krak va yuqori bel yon shoxlarida; postganglionar mediator — noradrenalin) va parasimpatik (qayta tiklanish; markazi III, VII, IX, X kalla nervlari va dumg‘aza segmentlarida; postganglionar mediator — atsetilxolin) qismlarga bo‘linadi.</p>
+      </div>
+
+      <div id="oral-4-long" class="oral-box">
+        <span class="oral-badge">2–3 DAQIQALIK KENGAYTIRILGAN JAVOB</span>
+        <p><strong>1. Markaziy va periferik qismlar:</strong> Markaziy qism bosh miya (o‘rta va uzunchoq miya) va orqa miya (bo‘yin, ko‘krak, bel, dumg‘aza yon shoxlari) vegetativ yadrolaridan iborat. Periferik qismga nerv stvollari, nerv tugunlari (paravertebral, prevertebral simpatik; kalla va a’zo yaqinidagi parasimpatik; hamda intramural gangliylar) va nerv chigallari kiradi.</p>
+        <p><strong>2. Preganglionar va postganglionar tolalar:</strong> Markaziy yadrodagi multipolyar neyronning aksoni — preganglionar effektor, odatda miyelinli va ham simpatik, ham parasimpatik tizimda <strong>xolinergik</strong> toladir (elektron mikroskopda 40–60 nm mayda oqish pufakchalar va 60–150 nm yirik qoramtir vezikulalar tutadi). Gangliydagi multipolyar neyronning aksoni — postganglionar, odatda miyelinsiz tola bo‘lib, effektor a’zoda varikoz kengaymalar (0,5–2 mkm) hosil qiladi.</p>
+        <p><strong>3. Simpatik va parasimpatik qarama-qarshi ta’sir:</strong> Simpatik tizim yurak urishi va qon bosimini oshiradi, bronxlarni kengaytiradi, energiya hosil bo‘lishi va ter ajralishini kuchaytiradi, ko‘z qorachig‘ini kengaytiradi, hazm va siydik pufagi bo‘shashini tormozlaydi. Parasimpatik tizim aksincha yurak va bosimni pasaytiradi, bronxlarni toraytiradi, hazm va siydik chiqarishni kuchaytiradi, siliar mushakni qisqartirib qorachiqni toraytiradi va ter ajralishiga ta’sir qilmaydi.</p>
+      </div>
+
+      <!-- INTERAKTIV REFLEKTOR YO'L SXEMASI -->
+      <h3 style="margin-bottom:8px; font-size:1.05rem;">🔄 Vegetativ reflektor yo‘l zanjiri (bosqichni bosing):</h3>
+      <div class="tab-bar" id="vns-tabs">
+        <button class="tab-btn active" onclick="openTab('vns', 0, this)">1. MARKAZIY QISM</button>
+        <button class="tab-btn" onclick="openTab('vns', 1, this)">2. PREGANGLIONAR NEYRON</button>
+        <button class="tab-btn" onclick="openTab('vns', 2, this)">3. PREGANGLIONAR TOLA</button>
+        <button class="tab-btn" onclick="openTab('vns', 3, this)">4. VEGETATIV GANGLIY</button>
+        <button class="tab-btn" onclick="openTab('vns', 4, this)">5. POSTGANGLIONAR NEYRON</button>
+        <button class="tab-btn" onclick="openTab('vns', 5, this)">6. POSTGANGLIONAR TOLA</button>
+        <button class="tab-btn" onclick="openTab('vns', 6, this)">7. EFFEKTOR A’ZO</button>
+      </div>
+      <div id="vns-0" class="tab-panel active"><strong>1. Markaziy qism:</strong> Bosh miya (o‘rta va uzunchoq miyadagi III, VII, IX, X kalla nervlarining vegetativ yadrolari) va orqa miyaning yon shoxlari (simpatik — ko‘krak va yuqori bel; parasimpatik — dumg‘aza segmentlari) (333–334-betlar).</div>
+      <div id="vns-1" class="tab-panel"><strong>2. Preganglionar neyron:</strong> Markaziy bo‘lim yadrolaridagi multipolyar neyronlar bo‘lib, ular vegetativ reflektor yoyining assotsiativ neyronlari hisoblanadi (334-bet).</div>
+      <div id="vns-2" class="tab-panel"><strong>3. Preganglionar tola:</strong> Odatda <strong>miyelinli</strong> effektor tola. Ham simpatik, ham parasimpatik tizimda <strong>xolinergik</strong> (mediator — atsetilxolin). EMda 40–60 nm mayda oqish pufakchalar va 60–150 nm yirik qoramtir vezikulalar tutadi (334-bet).</div>
+      <div id="vns-3" class="tab-panel"><strong>4. Vegetativ gangliy:</strong> Periferik nerv tuguni (paravertebral, prevertebral simpatik; kalla va a’zo yaqinidagi parasimpatik; yoki a’zo devoridagi intramural chigal tugunlari) (334–335-betlar).</div>
+      <div id="vns-4" class="tab-panel"><strong>5. Postganglionar neyron:</strong> Gangliyda joylashgan, kuchli shoxlangan dendritli multipolyar effektor neyron (intramural chigallarda — Dogelning I tip uzun aksonli hujayrasi) (335–336-betlar).</div>
+      <div id="vns-5" class="tab-panel"><strong>6. Postganglionar tola:</strong> Odatda <strong>miyelinsiz</strong> effektor tola. Parasimpatik tizimda — <strong>atsetilxolin</strong> (xolinergik sinapslarda 30–60 nm oqish pufakchalar), simpatik tizimda — <strong>noradrenalin</strong> (adrenergik sinapslarda 50–60 nm mayda granulyar pufakchalar) ajratadi (335, 338-betlar).</div>
+      <div id="vns-6" class="tab-panel"><strong>7. Effektor a’zo:</strong> Silliq mushak hujayralari, yurak mushagi va bezlar. Akson terminal chigallarining 0,5–2 mkm diametrli varikoz kengaymalari orqali ta’sir ko‘rsatadi (338-bet).</div>
+
+      <!-- Markaziy vs Periferik -->
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="info-card">
+          <h4>🏛️ MARKAZIY QISM</h4>
+          <ul class="clean-list">
+            <li><strong>O‘rta miya:</strong> III juft kalla nervi vegetativ yadrosi (parasimpatik).</li>
+            <li><strong>Uzunchoq miya va ko‘prik:</strong> VII, IX va X (adashgan nerv) juft kalla nervlarining vegetativ yadrolari (parasimpatik).</li>
+            <li><strong>Orqa miya yon shoxlari:</strong> Ko‘krak va yuqori bel segmentlari (simpatik) hamda dumg‘aza segmentlari (parasimpatik).</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>🌐 PERIFERIK QISM</h4>
+          <ul class="clean-list">
+            <li><strong>Nerv tugunlari (gangliyalar):</strong> A’zolardan tashqarida — <em>paravertebral</em> (simpatik zanjircha) va <em>prevertebral</em> (qorin chigali: qorin, yuqori va pastki ichak tutqich gangliyalari) simpatik tugunlar; kallaning parasimpatik tugunlari hamda a’zo yaqinidagi parasimpatik tugunlar.</li>
+            <li><strong>Nerv stvollari</strong> (pre- va postganglionar tolalar tutamlari).</li>
+            <li><strong>Nerv chigallari:</strong> A’zolar devoridagi <em>intramural chigallar</em> (hazm nayi, yurak, bachadon, siydik qopi; hazm nayida shilliq osti, mushaklararo va seroz osti chigallar).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SVG Diagramma 6 & 7: Vegetativ reflektor yoy va Simpatik/Parasimpatik -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 840 250" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="830" height="240" rx="14" fill="#fffaf5" stroke="#fed7aa"/>
+          <text x="420" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f294a">SIMPATIK VA PARASIMPATIK REFLEKTOR YO‘LLAR SXEMASI (DARSLIK 333–338-BETLAR)</text>
+
+          <!-- Simpatik row -->
+          <rect x="25" y="48" width="165" height="75" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="107" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">SIMPATIK MARKAZ</text>
+          <text x="107" y="85" text-anchor="middle" font-size="10.5" fill="#1e293b">Orqa miya ko‘krak va</text>
+          <text x="107" y="100" text-anchor="middle" font-size="10.5" fill="#1e293b">yuqori bel yon shoxlari</text>
+
+          <line x1="190" y1="85" x2="335" y2="85" stroke="#ea580c" stroke-width="3"/>
+          <text x="262" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a3412">Preganglionar (miyelinli)</text>
+          <text x="262" y="100" text-anchor="middle" font-size="10" fill="#1e293b">Mediator: ATSETILXOLIN</text>
+
+          <rect x="335" y="48" width="175" height="75" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="422" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">SIMPATIK GANGLIY</text>
+          <text x="422" y="85" text-anchor="middle" font-size="10" fill="#1e293b">Paravertebral / Prevertebral</text>
+          <text x="422" y="100" text-anchor="middle" font-size="10" fill="#1e293b">+ MIF-hujayralar (tormozlovchi)</text>
+
+          <line x1="510" y1="85" x2="660" y2="85" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="585" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a3412">Postganglionar (miyelinsiz)</text>
+          <text x="585" y="100" text-anchor="middle" font-size="10" fill="#1e293b">Mediator: NORADRENALIN</text>
+
+          <rect x="660" y="48" width="155" height="75" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="737" y="70" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">STRESS MOSLASHUVI</text>
+          <text x="737" y="88" text-anchor="middle" font-size="10" fill="#1e293b">Yurak ↑, Qon bosimi ↑,</text>
+          <text x="737" y="103" text-anchor="middle" font-size="10" fill="#1e293b">Bronx kengayadi, Ter ↑</text>
+
+          <!-- Parasimpatik row -->
+          <rect x="25" y="145" width="165" height="75" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="107" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">PARASIMPATIK MARKAZ</text>
+          <text x="107" y="182" text-anchor="middle" font-size="10.5" fill="#1e293b">III, VII, IX, X kalla nervlari</text>
+          <text x="107" y="197" text-anchor="middle" font-size="10.5" fill="#1e293b">+ Orqa miya dumg‘aza qismi</text>
+
+          <line x1="190" y1="182" x2="380" y2="182" stroke="#16a34a" stroke-width="3"/>
+          <text x="285" y="173" text-anchor="middle" font-size="10" font-weight="bold" fill="#14532d">Uzun preganglionar (miyelinli)</text>
+          <text x="285" y="197" text-anchor="middle" font-size="10" fill="#1e293b">Mediator: ATSETILXOLIN</text>
+
+          <rect x="380" y="145" width="165" height="75" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="462" y="165" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#065f46">PARASIMP. GANGLIY</text>
+          <text x="462" y="182" text-anchor="middle" font-size="10" fill="#1e293b">A’zo yaqinida yoki</text>
+          <text x="462" y="197" text-anchor="middle" font-size="10" fill="#1e293b">intramural chigallarda</text>
+
+          <line x1="545" y1="182" x2="660" y2="182" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="602" y="173" text-anchor="middle" font-size="10" font-weight="bold" fill="#14532d">Kalta postgangl.</text>
+          <text x="602" y="197" text-anchor="middle" font-size="10" fill="#1e293b">ATSETILXOLIN</text>
+
+          <rect x="660" y="145" width="155" height="75" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="737" y="167" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">QAYTA TIKLANISH</text>
+          <text x="737" y="185" text-anchor="middle" font-size="10" fill="#1e293b">Yurak ↓, Bronx torayadi,</text>
+          <text x="737" y="200" text-anchor="middle" font-size="10" fill="#1e293b">Hazm ↑, Ter: ta’sir yo‘q</text>
+        </svg>
+        <div class="diagram-caption">4-sxema. Simpatik va parasimpatik qismlarning markazlari, gangliylari, mediatorlari va funksional ta’siri.</div>
+      </div>
+
+      <!-- Taqqoslash jadvali -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>BELGI</th>
+              <th>SIMPATIK QISM</th>
+              <th>PARASIMPATIK QISM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Markazlari</strong></td>
+              <td>Orqa miya ko‘krak va yuqori bel bo‘limlari yon shoxlarining vegetativ yadrolari (333-bet)</td>
+              <td>III, VII, IX va X juft kalla nervlarining vegetativ yadrolari va orqa miya dumg‘aza qismining vegetativ yadrolari (333–334-bet)</td>
+            </tr>
+            <tr>
+              <td><strong>Preganglionar neyron va tola</strong></td>
+              <td>Markaziy yadro multipolyar neyroni → odatda miyelinli, <strong>xolinergik</strong> tola (40–60 nm oqish va 60–150 nm qoramtir vezikulalar)</td>
+              <td>Markaziy yadro multipolyar neyroni → odatda miyelinli, <strong>xolinergik</strong> tola</td>
+            </tr>
+            <tr>
+              <td><strong>Gangliy joylashuvi</strong></td>
+              <td>A’zolardan tashqarida: <em>paravertebral</em> (umurtqa pog‘onasi ikki yonida simpatik zanjircha) va <em>prevertebral</em> (qorin aortasi oldida: qorin, yuqori va pastki ichak tutqich gangliyalari)</td>
+              <td>Innervatsiya qilinadigan a’zo yaqinida yoki uning <em>intramural</em> nerv chigallarida (shuningdek kallaning parasimpatik tugunlarida)</td>
+            </tr>
+            <tr>
+              <td><strong>Postganglionar neyron va tola</strong></td>
+              <td>Sitoplazmasi katexolaminlar tutuvchi multipolyar neyron (Falk usulida flyuoressensiya); aksoni odatda miyelinsiz</td>
+              <td>Multipolyar neyron; aksoni a’zo mushagida ingichka varikoz terminallar hosil qiladi</td>
+            </tr>
+            <tr>
+              <td><strong>Mediatorlar</strong></td>
+              <td>Gangliyda: <strong>Atsetilxolin</strong><br>Effektor a’zoda: <strong>Noradrenalin</strong> (50–60 nm mayda granulyar sinaps pufakchalari)</td>
+              <td>Gangliyda: <strong>Atsetilxolin</strong><br>Effektor a’zoda: <strong>Atsetilxolin</strong> (30–60 nm mayda oqish sinaps pufakchalari)</td>
+            </tr>
+            <tr>
+              <td><strong>Effektor a’zoga ta’siri</strong></td>
+              <td>O‘tkir stressga moslanish: teri/ichki a’zo tomirlari spazmi, yurak ↑, qon bosimi ↑, bronx kengayadi, energiya ↑, tana harorati ↑, <strong>ter ajralishi ↑</strong>, hazm va siydik pufagi bo‘shashi tormozlanadi, ko‘z qorachig‘i kengayadi</td>
+              <td>Qayta tiklanish: tomir tonusi va yurak ↓, nafas sekinlashadi (bronx torayadi), energiya ↓, <strong>ter ajralishiga ta’sir qilmaydi</strong>, hazm va siydik pufagi bo‘shashi ↑, siliar mushak qisqaradi, qorachiq torayadi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 5: VEGETATIV NERV TUGUNI (GANGLIY) -->
+    <!-- ========================================================= -->
+    <section id="sec-5" class="module-section theme-orange" data-topic="Vegetativ nerv tuguni Gangliy Dogel MIF Satelit">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🔬 5-BO‘LIM: VEGETATIV NERV TUGUNI (GANGLIY) GISTOLOGIYASI</h2>
+          <div class="source-ref">Darslik manbasi: 334–338-betlar, 9.11-rasm (Orqa miya tuguni bilan solishtirish: 305–307-betlar)</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn btn-green" onclick="toggleOral('oral-5-short')">🎤 GAPIRISH (30–90 sek)</button>
+          <button class="btn btn-orange" onclick="toggleOral('oral-5-long')">🎤 KENGAYTIRILGAN JAVOB (2–3 daq)</button>
+        </div>
+      </div>
+
+      <div id="oral-5-short" class="oral-box">
+        <span class="oral-badge">30–90 SONIYALIK TAYYOR JAVOB</span>
+        <p><strong>Tuzilishi:</strong> Vegetativ gangliy tashqaridan biriktiruvchi to‘qimali kapsula bilan o‘ralgan, undan ichkariga stroma hosil qiluvchi biriktiruvchi to‘qima qatlamlari o‘sib kiradi. Tugun shakli va kattaligi turlicha bo‘lgan <strong>multipolyar neyronlardan</strong> tuzilgan.</p>
+        <p><strong>Hujayra va parda:</strong> Neyronlarning dendritlari ko‘p sonli va kuchli shoxlangan. Har bir neyron va uning o‘simtalari glial parda (satelit hujayralar) bilan o‘ralgan, uning tashqarisida bazal membrana va yupqa biriktiruvchi to‘qimali parda yotadi.</p>
+        <p><strong>Mikroskopda farqlash:</strong> Orqa miya (sezuvchi) tugunidan farqli ravishda, vegetativ gangliyda neyronlar butun tugun bo‘ylab tarqoq (tartibsiz) joylashgan, shakli ko‘p o‘simtali (multipolyar), yadrosi ko‘pincha ekssentrik va satelit glial hujayralar halqasi kamroq/siyrakroq bo‘ladi.</p>
+      </div>
+
+      <div id="oral-5-long" class="oral-box">
+        <span class="oral-badge">2–3 DAQIQALIK KENGAYTIRILGAN JAVOB</span>
+        <p><strong>1. Stroma va parenxima:</strong> Tashqi kapsuladan tugun parenximasiga stroma kiradi. Parenximada multipolyar neyronlar tartibsiz joylashadi. Preganglionar tolalar neyron dendritlari yoki perikarionida aksodendritik va aksosomatik sinapslar (varikozlar yoki terminal kengaymalar) hosil qiladi.</p>
+        <p><strong>2. Simpatik gangliydagi maxsus hujayralar (MIF-hujayralar):</strong> Simpatik gangliylarda granula tutuvchi mayda intensiv flyuoressiyalanuvchi hujayralar (MIF-hujayralar) bor. Ular buyrak usti bezi mag‘iz moddasi hujayralariga o‘xshash granulyar pufakchalar tutadi, glial parda bilan o‘ralgan va gangliya ichi tormozlash sistemasi vazifasini bajaradi (preganglionar xolinergik tolalardan qo‘zg‘alib, katexolaminlar ajratadi va sinaptik uzatishni tormozlaydi).</p>
+        <p><strong>3. Intramural chigallardagi Dogel hujayralari:</strong> Intramural gangliylarda mahalliy reflektor yoylarni hosil qiluvchi 3 xil Dogel hujayralari farqlanadi: I tip — uzun aksonli effektor neyronlar; II tip — teng o‘simtali multipolyar sezuvchi neyronlar; III tip — qo‘shni gangliyalarga boruvchi assotsiativ neyronlar. Bundan tashqari, me’da-ichak intramural chigallarida purinergik (80–120 nm elektron-zich donachali) va peptidergik (VIP, P modda, somatostatin) neyronlar uchraydi.</p>
+      </div>
+
+      <!-- SVG Diagramma 8: Vegetativ nerv tuguni -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 840 270" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="5" width="830" height="260" rx="14" fill="#fffaf5" stroke="#fed7aa"/>
+          <text x="420" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f294a">VEGETATIV NERV TUGUNI (GANGLIY) — GISTOLOGIK SXEMA (DARSLIK 9.11-RASM)</text>
+
+          <!-- Capsule -->
+          <ellipse cx="320" cy="145" rx="250" ry="102" fill="#ffedd5" stroke="#c2410c" stroke-width="4"/>
+          <ellipse cx="320" cy="145" rx="238" ry="92" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+
+          <!-- Stroma septa -->
+          <path d="M180 65 Q230 110 210 150 M450 75 Q410 120 430 175" stroke="#fdba74" stroke-width="3" fill="none"/>
+
+          <!-- Multipolar Neuron 1 -->
+          <polygon points="270,115 245,140 265,165 295,155 295,125" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+          <circle cx="272" cy="140" r="9" fill="#fff"/>
+          <circle cx="272" cy="140" r="3.5" fill="#9a3412"/>
+          <!-- Dendrites & Axon -->
+          <path d="M270 115 L255 95 M245 140 L220 135 M265 165 L250 185 M295 125 L320 110 M295 155 L345 170" stroke="#9a3412" stroke-width="2"/>
+          <!-- Satellite glial cells around neuron 1 -->
+          <circle cx="242" cy="122" r="5" fill="#2563eb"/>
+          <circle cx="288" cy="112" r="5" fill="#2563eb"/>
+          <circle cx="248" cy="158" r="5" fill="#2563eb"/>
+          <circle cx="302" cy="145" r="5" fill="#2563eb"/>
+
+          <!-- Multipolar Neuron 2 -->
+          <polygon points="385,125 365,150 385,175 412,162 410,132" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+          <circle cx="390" cy="148" r="8" fill="#fff"/>
+          <circle cx="390" cy="148" r="3" fill="#9a3412"/>
+          <path d="M385 125 L372 105 M365 150 L345 148 M385 175 L375 198 M410 132 L435 120" stroke="#9a3412" stroke-width="2"/>
+          <circle cx="364" cy="134" r="5" fill="#2563eb"/>
+          <circle cx="406" cy="122" r="5" fill="#2563eb"/>
+          <circle cx="408" cy="172" r="5" fill="#2563eb"/>
+
+          <!-- Nerve fibers bundle -->
+          <path d="M95 145 Q160 130 220 135 M435 120 Q495 135 550 140" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4,2" fill="none"/>
+
+          <!-- Arrow Labels on Right -->
+          <rect x="595" y="45" width="225" height="205" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="608" y="68" font-size="11.5" font-weight="bold" fill="#c2410c">1. Biriktiruvchi to‘qimali kapsula</text>
+          <text x="608" y="90" font-size="11.5" font-weight="bold" fill="#d97706">2. Stroma (to‘qima qatlamlari)</text>
+          <text x="608" y="112" font-size="11.5" font-weight="bold" fill="#9a3412">3. Multipolyar neyron tanasi</text>
+          <text x="608" y="134" font-size="11.5" font-weight="bold" fill="#0f294a">4. Och yadro va to‘q yadrocha</text>
+          <text x="608" y="156" font-size="11.5" font-weight="bold" fill="#2563eb">5. Satelit glial hujayralar</text>
+          <text x="608" y="178" font-size="11.5" font-weight="bold" fill="#16a34a">6. Preganglionar va</text>
+          <text x="622" y="193" font-size="11.5" font-weight="bold" fill="#16a34a">postganglionar nerv tolalari</text>
+          <text x="608" y="218" font-size="10.5" fill="#475569">Eslatma: Neyronlar tugun bo‘ylab</text>
+          <text x="608" y="232" font-size="10.5" fill="#475569">tartibsiz (diffuz) joylashadi!</text>
+        </svg>
+        <div class="diagram-caption">5-sxema. Vegetativ nerv tugunining gistologik tuzilishi va ko‘rsatkichlari (335-bet, 9.11-rasm).</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h4>🔬 «Vegetativ gangliyni mikroskopda qanday taniyman?»</h4>
+          <ol class="clean-list" style="padding-left:20px;">
+            <li>Tashqaridan zichroq <strong>biriktiruvchi to‘qimali kapsula</strong> va ichkarida stromani izlang.</li>
+            <li>Neyronlar orqa miya tugunidek chetda guruhlanib emas, balki <strong>butun tugun bo‘ylab tarqoq</strong> joylashganini ko‘ring.</li>
+            <li>Neyron shakliga qarang: dumaloq psevdounipolyar emas, balki ko‘p o‘simtali <strong>multipolyar</strong> (burchakli/yulduzsimon), yadrosi ko‘pincha chetga siljigan.</li>
+            <li>Neyron tanasi atrofidagi <strong>satelit glial hujayralar</strong> halqasi orqa miya gangliysidagiga qaraganda ancha siyrak/uzuq-yuluq ko‘rinadi.</li>
+          </ol>
+        </div>
+
+        <div class="info-card">
+          <h4>🧬 Intramural chigallardagi Dogel hujayralari (336–337-bet)</h4>
+          <ul class="clean-list">
+            <li><strong>Dogelning I tip hujayralari (uzun aksonli effektor):</strong> Ko‘p kalta shoxlanuvchi dendritlar va gangliydan tashqariga chiqib ishchi tuzilmalarga (silliq mushaklarga) boruvchi uzun akson tutadi.</li>
+            <li><strong>Dogelning II tip hujayralari (teng o‘simtali sezuvchi):</strong> Multipolyar, lekin morfologik jihatdan akson va dendritini ajratib bo‘lmaydi (o‘simtalari shoxlanmasdan uzoqqa ketadi). A’zoda sezuvchi oxirlar hosil qilib, signalni to‘g‘ridan-to‘g‘ri I tip hujayraga uzatadi → <em>2 neyronli mahalliy reflektor yoy</em>.</li>
+            <li><strong>Dogelning III tip hujayralari (assotsiativ):</strong> Aksonlari qo‘shni gangliyalarga borib, murakkabroq (3 neyronli) mahalliy reflektor yoylarni hosil qiladi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 6: PREPARATLARNI TANISH (MIKROSKOP REJIMI) -->
+    <!-- ========================================================= -->
+    <section id="sec-6" class="module-section theme-blue" data-topic="Preparatlar Mikroskop rejimi">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🔬 6-BO‘LIM: PREPARATLARNI TANISH — MIKROSKOP REJIMI</h2>
+          <div class="source-ref">13-mashg‘ulotning barcha gistologik preparatlari uchun 6 bosqichli identifikatsiya algoritmi</div>
+        </div>
+      </div>
+
+      <!-- 5 SONIYADA PREPARATNI AJRAT -->
+      <div class="memory-banner" style="text-align:left; font-size:0.93rem;">
+        <div style="font-size:1.05rem; margin-bottom:6px; color:var(--navy);">🎯 «5 SONIYADA PREPARATNI AJRAT» MEMORY PANELI:</div>
+        <div>🌿 <strong>MIYACHA</strong> → Burmalangan yuza + 3 qavat po‘stloq + bir qator noksimon Purkinye hujayralari + ichkarida «hayot daraxti» oq modda</div>
+        <div>🔬 <strong>BOSH MIYA PO‘STLOG‘I</strong> → Yuzada 6 qavat kulrang modda + piramidasimon neyronlar (V qavatda gigant Bets hujayralari)</div>
+        <div>⚡ <strong>VEGETATIV GANGLIY</strong> → Biriktiruvchi kapsula + tarqoq joylashgan multipolyar neyronlar + siyrak satelit hujayralar</div>
+        <div>🧠 <strong>BOSH MIYA O‘ZAGI</strong> → Kulrang modda po‘stloq hosil qilmaydi; oq modda ichida yadrolar + o‘tkazuvchi yo‘llar + retikulyar formatsiya</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Preparat 1: Miyacha -->
+        <div class="info-card">
+          <h4>1️⃣ Preparat: MIYACHA (Cerebellum) — Kumush bilan impregnatsiya / G-E</h4>
+          <ul class="clean-list">
+            <li><strong>1. Umumiy ko‘rinish:</strong> Chuqur egatlar bilan ajralgan burmalar (pushtalar); tashqarida kulrang modda (po‘stloq), burma markazida yupqa oq modda («hayot daraxti»).</li>
+            <li><strong>2. Asosiy qavatlar:</strong> Tashqi ochroq <em>molekulyar qavat</em>, o‘rtada bir qator yirik hujayrali <em>ganglionar qavat</em>, ichkarida mayda yadrolarga boy to‘q <em>donador qavat</em>.</li>
+            <li><strong>3. Asosiy hujayra:</strong> Noksimon <strong>Purkinye hujayralari</strong> (60×35 mkm), molekulyar qavatga shoxlangan dendrit daraxti bilan.</li>
+            <li><strong>4. Eng muhim mikroskopik belgi:</strong> Po‘stloqning aniq 3 qavatli tuzilishi va qat’iy bir qator terilgan noksimon Purkinye neyronlari.</li>
+            <li><strong>5. Boshqa preparatlardan farqlash:</strong> Katta yarim sharlar po‘stlog‘idan 6 qavat emas, 3 qavatligi va noksimon hujayralari (piramida emas!) bilan farq qiladi.</li>
+            <li><strong>6. O‘qituvchiga tayyor javob:</strong> «Bu miyacha preparati. Tashqi kulrang moddasi 3 qavatdan iborat: molekulyar, ganglionar va donador. Ganglionar qavatda bir qator noksimon Purkinye hujayralari ko‘rinadi, burma markazida esa oq modda joylashgan.»</li>
+          </ul>
+        </div>
+
+        <!-- Preparat 2: Katta yarim sharlar po'stlog'i -->
+        <div class="info-card">
+          <h4>2️⃣ Preparat: BOSH MIYA KATTA YARIM SHARLARI PO‘STLOG‘I</h4>
+          <ul class="clean-list">
+            <li><strong>1. Umumiy ko‘rinish:</strong> Yuzada yumshoq miya pardasi ostida qalin kulrang modda qatlami (3–5 mm), chuqurda oq modda.</li>
+            <li><strong>2. Asosiy qavatlar:</strong> 6 qavat (I molekulyar, II tashqi donador, III piramidasimon, IV ichki donador, V ganglionar, VI polimorf).</li>
+            <li><strong>3. Asosiy hujayra:</strong> Uchburchak tanali <strong>piramidasimon neyronlar</strong> (uchidan molekulyar qavatga apikal dendrit, asosidan akson chiqadi); harakat zonasining V qavatida <strong>Bets gigant piramidalari</strong> (120–140 × 80 mkm).</li>
+            <li><strong>4. Eng muhim mikroskopik belgi:</strong> Qavatma-qavat joylashgan turli o‘lchamdagi piramidasimon neyronlar (sitoarxitektonika).</li>
+            <li><strong>5. Boshqa preparatlardan farqlash:</strong> Miyachadan 6 qavatligi va hujayralarining noksimon emas, piramida (uchburchak) shaklda ekanligi bilan farqlanadi.</li>
+            <li><strong>6. O‘qituvchiga tayyor javob:</strong> «Bu bosh miya katta yarim sharlari po‘stlog‘i preparati. Unda yuzadan ichkariga 6 ta qavat va po‘stloqning asosiy hujayralari — uchidan apikal dendrit chiqaruvchi piramidasimon neyronlar ko‘rinib turibdi.»</li>
+          </ul>
+        </div>
+
+        <!-- Preparat 3: Vegetativ gangliy -->
+        <div class="info-card">
+          <h4>3️⃣ Preparat: VEGETATIV NERV TUGUNI (GANGLIY)</h4>
+          <ul class="clean-list">
+            <li><strong>1. Umumiy ko‘rinish:</strong> Biriktiruvchi to‘qimali kapsula bilan o‘ralgan, ichida stroma va butun kesma bo‘ylab tarqoq joylashgan nerv hujayralari.</li>
+            <li><strong>2. Asosiy tuzilmalar:</strong> Kapsula, stroma, multipolyar neyronlar, satelit gliotsitlar va miyelinli/miyelinsiz nerv tolalari tutamlari.</li>
+            <li><strong>3. Asosiy hujayra:</strong> Shakli va kattaligi turlicha <strong>multipolyar neyronlar</strong> (ko‘p o‘simtali, yadrosi ko‘pincha ekssentrik).</li>
+            <li><strong>4. Eng muhim mikroskopik belgi:</strong> Tarqoq joylashgan multipolyar neyronlar va ular atrofida siyrak joylashgan satelit hujayralar.</li>
+            <li><strong>5. Boshqa preparatlardan farqlash:</strong> Orqa miya (sezuvchi) gangliysidan neyronlarining chetda guruhlanib emas, tarqoq joylashishi, shaklining dumaloq (psevdounipolyar) emas, ko‘p o‘simtali (multipolyar) ekanligi va satelit hujayralarining kamligi bilan ajralib turadi.</li>
+            <li><strong>6. O‘qituvchiga tayyor javob:</strong> «Bu vegetativ nerv tuguni preparati. Tashqaridan biriktiruvchi kapsula bilan o‘ralgan, parenximasida multipolyar neyronlar tartibsiz tarqalgan va har bir neyron siyrak satelit gliotsitlar pardasi bilan o‘ralgan.»</li>
+          </ul>
+        </div>
+
+        <!-- Preparat 4: Bosh miya o'zagi -->
+        <div class="info-card">
+          <h4>4️⃣ Preparat: BOSH MIYA O‘ZAGI (Uzunchoq miya / Ko‘prik / O‘rta miya kesmasi)</h4>
+          <ul class="clean-list">
+            <li><strong>1. Umumiy ko‘rinish:</strong> Kulrang modda yuzada po‘stloq hosil qilmaydi; oq modda ichida alohida orolchalar — yadrolar ko‘rinadi.</li>
+            <li><strong>2. Asosiy qismlar:</strong> Kalla nervlari yadrolari, oraliq yadrolar (masalan, burmalangan tasmadek ko‘rinuvchi pastki oliva yadrosi), o‘tkazuvchi yo‘llar (piramidalar) va markazda retikulyar formatsiya.</li>
+            <li><strong>3. Asosiy hujayra:</strong> Yadrolar tarkibidagi harakatlantiruvchi, sezuvchi va assotsiativ <strong>multipolyar neyronlar</strong> (o‘rta miya qora moddasida melanin tutuvchi urchuqsimon neyronlar).</li>
+            <li><strong>4. Eng muhim mikroskopik belgi:</strong> Oq modda ichida tarqoq yadrolar va to‘rsimon joylashgan tolalar/neyronlar (retikulyar formatsiya).</li>
+            <li><strong>5. Boshqa preparatlardan farqlash:</strong> Orqa miyadan markazda «kapalak» shaklidagi yaxlit kulrang modda yo‘qligi bilan; po‘stloqlardan esa kulrang moddaning sirtda qavat hosil qilmasligi bilan farqlanadi.</li>
+            <li><strong>6. O‘qituvchiga tayyor javob:</strong> «Bu bosh miya o‘zagi preparati. Unda kulrang modda po‘stloq hosil qilmagan, balki oq modda va o‘tkazuvchi yo‘llar ichida kalla nervlari hamda oraliq yadrolar va markaziy retikulyar formatsiya ko‘rinishida joylashgan.»</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 7: "USTOZ QIYNASA" (20 TA QIYIN SAVOL) -->
+    <!-- ========================================================= -->
+    <section id="sec-7" class="module-section theme-purple" data-topic="Ustoz qiynasa qiyin savollar">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>❓ 7-BO‘LIM: «USTOZ QIYNASA» — 20 TA CHUQUR SAVOL VA JAVOB</h2>
+          <div class="source-ref">Har bir javob: QISQA JAVOB + SABAB + MEXANIZM (Darslikning 300–338-betlari asosida)</div>
+        </div>
+      </div>
+      <div id="hard-questions-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 8: 40 TA INTERAKTIV TEST -->
+    <!-- ========================================================= -->
+    <section id="quiz-sec" class="module-section theme-blue" data-topic="Interaktiv test 40 savol">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🧪 8-BO‘LIM: INTERAKTIV TEST (40 TA SAVOL: OSON / O‘RTA / QIYIN)</h2>
+          <div class="source-ref">🟢 15 ta oson • 🟡 15 ta o‘rta • 🔴 10 ta qiyin (mikroskopik vaziyatli savollar bilan)</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn" onclick="filterQuiz('all')">Hammasi (40)</button>
+          <button class="btn btn-green" onclick="filterQuiz('oson')">🟢 Oson (15)</button>
+          <button class="btn btn-orange" onclick="filterQuiz('orta')">🟡 O‘rta (15)</button>
+          <button class="btn btn-purple" onclick="filterQuiz('qiyin')">🔴 Qiyin (10)</button>
+          <button class="btn btn-primary" onclick="finishQuiz()">📊 Natijani hisoblash</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" style="display:none; background:var(--blue-soft); border:2px solid var(--blue); border-radius:12px; padding:16px; margin-bottom:16px;"></div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 9: 30 TA FLASHCARD -->
+    <!-- ========================================================= -->
+    <section id="flash-sec" class="module-section theme-purple" data-topic="Flashcard tizimi">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🃏 9-BO‘LIM: FLASHCARD SISTEMASI (30 TA KARTA)</h2>
+          <div class="source-ref">Karta ustiga bosing — javob ochiladi; «Batafsil» tugmasi bilan darslik mexanizmini o‘qing</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn" onclick="prevCard()">⬅️ Oldingi</button>
+          <span id="cardCounter" style="font-weight:700; padding:6px 10px;">1 / 30</span>
+          <button class="btn btn-purple" onclick="nextCard()">Keyingi ➡️</button>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="flipCard()">
+        <div id="fc-side-tag" style="font-size:0.78rem; font-weight:700; color:var(--purple); margin-bottom:8px;">OLDI TOMON (SAVOL)</div>
+        <div id="fc-main-text" style="font-size:1.2rem; font-weight:700; max-width:720px;"></div>
+        <div id="fc-detail-box" style="display:none; margin-top:14px; padding:12px; background:var(--surface); border-radius:10px; font-size:0.9rem; max-width:720px; border:1px solid var(--border);"></div>
+      </div>
+      <div style="margin-top:10px; display:flex; gap:10px; justify-content:center;">
+        <button class="btn btn-primary" onclick="flipCard()">🔄 Kartani aylantirish</button>
+        <button class="btn" onclick="toggleCardDetail()">📖 Batafsil tushuntirish</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BO'LIM 10: O'ZLASHTIRISH CHECKLISTI, PROFESSOR REJIMI VA MIND-MAP -->
+    <!-- ========================================================= -->
+    <section id="prof-sec" class="module-section theme-green" data-topic="Professor rejimi Mind-map Checklist">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>🏆 10-BO‘LIM: PROFESSOR REJIMI, CHECKLIST VA 2 DAQIQALIK MIND-MAP</h2>
+          <div class="source-ref">Imtihon oldidan yakuniy o‘z-o‘zini nazorat qilish bloki</div>
+        </div>
+      </div>
+
+      <!-- Checklist -->
+      <h3 style="margin-bottom:8px; font-size:1.05rem;">📊 O‘zlashtirish nazorat ro‘yxati (belgilang — yuqori progress yangilanadi):</h3>
+      <div id="checklist-grid" class="grid-3" style="margin-bottom:20px;"></div>
+
+      <!-- Professor Mode -->
+      <h3 style="margin-bottom:8px; font-size:1.05rem;">🎓 PROFESSOR REJIMI (Javobsiz og‘zaki imtihon mashqi):</h3>
+      <div id="professor-container" style="margin-bottom:20px;"></div>
+
+      <!-- 2 daqiqalik Mind-Map -->
+      <h3 style="margin-bottom:8px; font-size:1.05rem;">🧠 «1 DARAJALI QISQA KONSPEKT» — Imtihon oldidan 2 daqiqalik takrorlash Mind-Map:</h3>
+      <pre class="mindmap">NERV TIZIMI I (13-MASHG‘ULOT — Q.R. TO‘XTAYEV DARSLIGI, 300–338-BETLAR)
+│
+├── 1. BOSH MIYA O‘ZAGI (STVOLI)
+│   ├── Tarkibi: Uzunchoq miya + Ko‘prik + Miyacha + O‘rta miya + Oraliq miya
+│   ├── Kulrang modda → Yadrolar (multipolyar: harakatlantiruvchi, sezuvchi, assotsiativ)
+│   │   ├── Kalla nervlari yadrolari (V–XII juftlar)
+│   │   └── Oraliq yadrolar (pastki/yuqori olivalar, trapetsiyasimon tana, lat. ilmoq, qizil yadro)
+│   ├── Oq modda → Ko‘tariluvchi (afferent) va tushuvchi (efferent) o‘tkazuvchi yo‘llar
+│   └── Retikulyar formatsiya → To‘rsimon tuzilma (mayda kalta aksonli + yirik bifurkatsiyali neyronlar)
+│
+├── 2. MIYACHA (CEREBELLUM — 975–1500 sm², 3 juft oyoqcha)
+│   ├── Tashqi kulrang modda (Po‘stloq — 3 qavat):
+│   │   ├── 1. Molekulyar qavat: Savatsimon (10–12 mkm, savatcha) + Yulduzsimon (tormozlovchi)
+│   │   ├── 2. Ganglionar qavat: 1 qator noksimon PURKINYE hujayralari (60×35 mkm, yagona efferent, tormozlovchi)
+│   │   └── 3. Donador qavat: Donacha (5–8 mkm, YAGONA qo‘zg‘atuvchi, T-akson) + Golji + Gorizontal neyronlar
+│   ├── Afferent tolalar: Moxsimon (koptokchada donacha orqali) & O‘rmalovchi (bevosita Purkinye dendritiga)
+│   └── Ichki oq modda («Hayot daraxti» — arbor vitae) + Markaziy yadrolar (tishsimon, po‘kaksimon, chodir, sharsimon)
+│
+├── 3. BOSH MIYA KATTA YARIM SHARLARI PO‘STLOG‘I (NEOKORTEKS — 3–5 mm, 10–14 mlrd neyron)
+│   ├── Sitoarxitektonika (6 qavat — yuzadan oq moddaga):
+│   │   ├── I.   Molekulyar (tangensial chigal, urchuqsimon assotsiativ neyronlar)
+│   │   ├── II.  Tashqi donador (Ø ~10 mkm mayda neyronlar)
+│   │   ├── III. Piramidasimon (eng keng, 10–40 mkm piramidalar → assotsiativ/komissural yo‘llar)
+│   │   ├── IV.  Ichki donador (mayda yulduzsimon + tashqi tangensial tasma; ko‘ruvda kuchli)
+│   │   ├── V.   Ganglionar (yirik piramidalar + BETZ gigant piramidalari 120–140×80 mkm → kortiko-spinal yo‘l)
+│   │   └── VI.  Polimorf (urchuqsimon neyronlar → efferent yo‘llar)
+│   └── Mieloarxitektonika: Assotsiativ + Komissural + Proyeksion tolalar + Tashqi/ichki tangensial tasmalar
+│
+└── 4. VEGETATIV (AVTONOM) NERV SISTEMASI (2 NEYRONLI EFFEKTOR YOY)
+    ├── Simpatik qism:
+    │   ├── Markaz: Orqa miya ko‘krak va yuqori bel yon shoxlari
+    │   ├── Gangliy: Paravertebral (simpatik zanjircha) va Prevertebral (qorin chigali) + MIF-hujayralar
+    │   └── Mediatorlar: Pregangl. = Atsetilxolin (miyelinli) → Postgangl. = Noradrenalin (miyelinsiz)
+    ├── Parasimpatik qism:
+    │   ├── Markaz: III, VII, IX, X kalla nervlari + Orqa miya dumg‘aza qismi
+    │   ├── Gangliy: A’zo yaqinida yoki Intramural chigallarda (Dogel I, II, III tip hujayralar)
+    │   └── Mediatorlar: Pregangl. = Atsetilxolin → Postgangl. = Atsetilxolin
+    └── Vegetativ gangliy mikroskopda: Kapsula + Stroma + Tarqoq multipolyar neyronlar + Siyrak satelit gliotsitlar</pre>
+    </section>
+
+  </main>
+
+  <script>
+    /* ================= THEME & TABS & ACCORDION ================= */
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function toggleOral(id) {
+      const el = document.getElementById(id);
+      const wasActive = el.classList.contains('active');
+      el.parentElement.querySelectorAll('.oral-box').forEach(b => b.classList.remove('active'));
+      if (!wasActive) el.classList.add('active');
+    }
+
+    function openTab(prefix, idx, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      let i = 0;
+      while (document.getElementById(`${prefix}-${i}`)) {
+        document.getElementById(`${prefix}-${i}`).classList.toggle('active', i === idx);
+        i++;
+      }
+    }
+
+    function toggleWhy(btn) {
+      const ans = btn.parentElement.querySelector('.why-answer');
+      ans.classList.toggle('open');
+    }
+
+    /* ================= LAYER DRILL (10 QUESTIONS) ================= */
+    const layerDrills = [
+      { q: "1. Oldingi markaziy burmada 1874-yilda V.A. Bets topgan gigant piramidasimon neyronlar (120–140 × 80 mkm) qaysi qavatda joylashadi?", ans: "V", opts: ["III — Piramidasimon", "IV — Ichki donador", "V — Ganglionar", "VI — Polimorf"] },
+      { q: "2. Katta yarim sharlar po‘stlog‘ining eng keng qavati bo‘lib, hujayralari tashqaridan ichkariga 10–40 mkm gacha kattalashib boradi:", ans: "III", opts: ["II — Tashqi donador", "III — Piramidasimon", "V — Ganglionar", "VI — Polimorf"] },
+      { q: "3. Eng yuzada joylashgan, tangensial nerv tolalari chigali va mayda urchuqsimon assotsiativ neyronlar tutuvchi qavat:", ans: "I", opts: ["I — Molekulyar", "II — Tashqi donador", "IV — Ichki donador", "VI — Polimorf"] },
+      { q: "4. Po‘stloqning ko‘ruv sohasida o‘ta yaxshi rivojlangan, oldingi markaziy burmada esa deyarli bo‘lmaydigan mayda yulduzsimon hujayrali qavat:", ans: "IV", opts: ["II — Tashqi donador", "III — Piramidasimon", "IV — Ichki donador", "V — Ganglionar"] },
+      { q: "5. Diametri 10 mkm atrofida bo‘lgan mayda dumaloq, ko‘p burchakli, piramidasimon va yulduzsimon neyronlardan tuzilgan qavat:", ans: "II", opts: ["I — Molekulyar", "II — Tashqi donador", "IV — Ichki donador", "VI — Polimorf"] },
+      { q: "6. Oq moddaga bevosita chegaradosh bo‘lib, ko‘proq urchuqsimon neyronlardan tuzilgan va embriogenezning 6-oyida I qavat bilan birga birinchi differensiallashadigan qavat:", ans: "VI", opts: ["III — Piramidasimon", "IV — Ichki donador", "V — Ganglionar", "VI — Polimorf"] },
+      { q: "7. Kortiko-spinal va kortiko-nuklear effektor yo‘llarning asosiy qismini boshlab beruvchi qavat:", ans: "V", opts: ["II — Tashqi donador", "III — Piramidasimon", "V — Ganglionar", "VI — Polimorf"] },
+      { q: "8. Miyelinli nerv tolalarining tashqi tangensial tasmasi qaysi qavat sathida joylashgan?", ans: "IV", opts: ["I — Molekulyar", "III — Piramidasimon", "IV — Ichki donador", "VI — Polimorf"] },
+      { q: "9. Miyelinli nerv tolalarining ichki tangensial tasmasi qaysi qavat sathida joylashgan?", ans: "V", opts: ["II — Tashqi donador", "IV — Ichki donador", "V — Ganglionar", "VI — Polimorf"] },
+      { q: "10. Hujayralari tashqi sohada yirikroq, ichki sohada esa maydaroq va bir-biridan uzoq masofada joylashgan qavat:", ans: "VI", opts: ["II — Tashqi donador", "III — Piramidasimon", "V — Ganglionar", "VI — Polimorf"] }
+    ];
+
+    function renderLayerDrills() {
+      const box = document.getElementById('layer-drill-container');
+      box.innerHTML = layerDrills.map((d, idx) => `
+        <div style="padding:10px; border-bottom:1px solid var(--border);">
+          <div style="font-weight:600; margin-bottom:6px;">${d.q}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${d.opts.map(o => `<button class="btn" onclick="checkLayerDrill(this, '${o.split(' ')[0]}', '${d.ans}')">${o}</button>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    function checkLayerDrill(btn, picked, ans) {
+      btn.parentElement.querySelectorAll('button').forEach(b => { b.style.background = ''; b.style.color = ''; });
+      if (picked === ans) {
+        btn.style.background = 'var(--green)'; btn.style.color = '#fff';
+      } else {
+        btn.style.background = 'var(--red)'; btn.style.color = '#fff';
+      }
+    }
+
+    /* ================= 20 HARD QUESTIONS ("USTOZ QIYNASA") ================= */
+    const hardQuestions = [
+      { q: "1. Nega miyacha po‘stlog‘i 3 qavatli tuzilgan?", short: "Kiruvchi signallarni tarqatish, qayta ishlash va chiqarishni qat’iy ajratish uchun.", reason: "Donador qavat afferent signallarni qabul qilib keng yoyadi, molekulyar qavat tormozlovchi filtratsiya qiladi, o‘rtadagi ganglionar qavat esa natijani chiqaradi.", mech: "Moxsimon tolalar → donacha hujayralar (parallel tolalar) → molekulyar qavatning savatsimon/yulduzsimon neyronlari diskret zonalarni chegaralaydi → Purkinye hujayralari yagona chiqish signalini beradi (320–326-betlar)." },
+      { q: "2. Purkinye hujayrasi qayerda joylashadi va o‘lchami qancha?", short: "Miyacha po‘stlog‘ining o‘rta ganglionar qavatida, o‘lchami 60 × 35 mkm.", reason: "U molekulyar va donador qavatlar chegarasida qat’iy bir qator bo‘lib yotadi.", mech: "Yuqori qismidan 2–3 ta dendrit molekulyar qavatga ko‘tariladi, ostki qismidan akson donador qavat orqali oq moddaga o‘tadi (321-bet)." },
+      { q: "3. Purkinye hujayrasining vazifasi nima (qo‘zg‘atuvchimi yoki tormozlovchi)?", short: "Tormozlovchi efferent neyron.", reason: "Miyacha po‘stlog‘idan po‘stloq osti markaziy yadrolarga boradigan barcha signallar tormozlovchi xarakterga ega.", mech: "Purkinye aksonlari miyacha markaziy yadrolari (tishsimon, po‘kaksimon, chodir, sharsimon) neyronlari bilan tormozlovchi sinapslar hosil qilib, harakat koordinatsiyasini aniqlashtiradi (326-bet)." },
+      { q: "4. Miyacha oq moddasi qayerda joylashgan va kesmada nimaga o‘xshaydi?", short: "Har bir burmaning markazida joylashgan; kesmada «hayot daraxti» (arbor vitae) ko‘rinishini beradi.", reason: "Miyachada kulrang modda tashqarida po‘stloq hosil qiladi, oq modda esa ichkarida qolib burmalar ichiga yupqa qatlam bo‘lib kiradi.", mech: "Perpendikulyar kesmada egat va pushtalar daraxt shoxlariga o‘xshash «arbor vitae» rasmini hosil qiladi; ichida markaziy yadrolar yotadi (320-bet)." },
+      { q: "5. Miyacha po‘stlog‘idagi yagona qo‘zg‘atuvchi neyron qaysi va son nisbati qanday?", short: "Donador qavatning donacha neyronlari; qo‘zg‘atuvchi va tormozlovchi neyronlar nisbati 1000 : 6.", reason: "Qolgan barcha neyronlar (Purkinye, savatsimon, yulduzsimon, Golji) tormozlovchidir.", mech: "1 ta Purkinye hujayrasiga 1600 ta donacha, 3 ta savatsimon, 5 ta yulduzsimon va 0,3 ta Golji hujayrasi to‘g‘ri keladi (326-bet)." },
+      { q: "6. «Miyacha koptokchasi» (glomerulus cerebellaris) qayerda va nimadan tuzilgan?", short: "Donador qavatda; donacha neyronlarning «qush panjasi» kabi dendritlari va qo‘zg‘atuvchi moxsimon tolalar sinapsidan.", reason: "Bu tuzilma miyachaga kelayotgan afferent impulslarni ko‘plab donacha hujayralarga taqsimlash markazidir.", mech: "Har bir moxsimon tola ko‘pgina koptokchalarga, har bir koptokcha esa ko‘p moxsimon tolalardan tarmoq oladi; Golji hujayrasi aksoni esa uni sinapsdan oldin tormozlay oladi (323–324-betlar)." },
+      { q: "7. Bosh miya po‘stlog‘i nechta qavatdan iborat va ular embriogenezda qanday tartibda shakllanadi?", short: "6 qavatdan; avval 6-oyda I va VI, keyin 8-oyda V, IV, III va II qavatlar shakllanadi.", reason: "Neyroblastlar ventrikulyar zonadan radial gliotsitlar tolalari bo‘ylab ko‘chib o‘tadi.", mech: "Dastlab eng yuza (I) va eng chuqur (VI) qavatlar hosil bo‘ladi, so‘ngra birlamchi po‘stloq kurtagini ikki yoqqa yorib kirib V, IV, III va II qavatlar joylashadi (327–328-betlar)." },
+      { q: "8. Qaysi qavatda piramidasimon hujayralar eng ko‘p va qaysi qavatda eng yirik?", short: "III piramidasimon qavatda eng ko‘p (eng keng qavat), V ganglionar qavatda eng yirik.", reason: "III qavat po‘stloqlararo (assotsiativ/komissural) aloqalarni, V qavat esa uzoq effektor yo‘llarni ta’minlaydi.", mech: "III qavatda o‘lcham 10–40 mkm bo‘lsa, V qavatda gigant piramidalar 120–140 × 80 mkm ga yetadi (329-bet)." },
+      { q: "9. Betz hujayralari qaysi qavatda, qayerda joylashgan va sitoplazmasida nima bilan ajralib turadi?", short: "V ganglionar qavatda, oldingi markaziy burmada (harakat zonasida); yirik xromatofil modda parchalari bilan.", reason: "Ular yirik effektor neyronlar bo‘lib, jadal oqsil sinteziga muhtoj.", mech: "Aksonlari kortiko-spinal va kortiko-nuklear yo‘llarni hosil qiladi hamda po‘stloqqa qaytuvchi tormozlovchi kollaterallar beradi (329–330-betlar)." },
+      { q: "10. Po‘stloqning agranulyar va granulyar tiplari nimasi bilan farq qiladi?", short: "Agranulyar tipda III, V, VI qavatlar kuchli (II, IV sust); granulyar tipda II
